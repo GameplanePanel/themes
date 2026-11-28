@@ -1,0 +1,41 @@
+# Theme package. Run `gp-module theme validate <dir>` after editing.
+apiVersion: gameplane.local/theme/v1
+name: gruvbox
+version: 1.0.0
+displayName: Gruvbox
+author: Gameplane
+description: "Gruvbox warm retro colors in both modes."
+tags: [palette, light, dark]
+license: AGPL-3.0-only
+homepage: https://github.com/GameplanePanel/themes
+tokens:
+  light:
+    background: "#fbf1c7"
+    foreground: "#3c3836"
+    surface: "#f2e5bc"
+    surface-secondary: "#ebdbb2"
+    surface-tertiary: "#d5c4a1"
+    overlay: "#f2e5bc"
+    accent: "#d65d0e"
+    accent-foreground: "#ffffff"
+    accent-soft: "#f5dcae"
+    accent-soft-foreground: "#8a3c05"
+    muted: "#7c6f64"
+    border: "#d5c4a1"
+    focus: "#d65d0e"
+    link: "#076678"
+  dark:
+    background: "#282828"
+    foreground: "#ebdbb2"
+    surface: "#3c3836"
+    surface-secondary: "#504945"
+    surface-tertiary: "#1d2021"
+    overlay: "#3c3836"
+    accent: "#fe8019"
+    accent-foreground: "#282828"
+    accent-soft: "#4a320f"
+    accent-soft-foreground: "#febc7a"
+    muted: "#a89984"
+    border: "#504945"
+    focus: "#fe8019"
+    link: "#83a598"

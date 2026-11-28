@@ -1,0 +1,41 @@
+# Theme package. Run `gp-module theme validate <dir>` after editing.
+apiVersion: gameplane.local/theme/v1
+name: phosphor-terminal
+version: 1.0.0
+displayName: Phosphor Terminal
+author: Gameplane
+description: "Green-phosphor CRT: green palette, monospace type, square corners, scanlines and glow."
+tags: [overhaul, light, dark]
+license: AGPL-3.0-only
+homepage: https://github.com/GameplanePanel/themes
+tokens:
+  light:
+    background: "#eef7ea"
+    foreground: "#0d2812"
+    surface: "#f7fcf3"
+    surface-secondary: "#e3f1dc"
+    surface-tertiary: "#d4e8cc"
+    overlay: "#f7fcf3"
+    accent: "#15803d"
+    accent-foreground: "#ffffff"
+    accent-soft: "#dcfce7"
+    accent-soft-foreground: "#14532d"
+    muted: "#4a6b52"
+    border: "#b7d6bd"
+    focus: "#15803d"
+    link: "#15803d"
+  dark:
+    background: "#070d07"
+    foreground: "#c8f7cf"
+    surface: "#0d1a0f"
+    surface-secondary: "#0a140b"
+    surface-tertiary: "#081008"
+    overlay: "#102213"
+    accent: "#2bff62"
+    accent-foreground: "#031007"
+    accent-soft: "#123a1c"
+    accent-soft-foreground: "#7dff9d"
+    muted: "#6f9e76"
+    border: "#1e3a24"
+    focus: "#2bff62"
+    link: "#5dff8f"

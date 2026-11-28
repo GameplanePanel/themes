@@ -1,0 +1,41 @@
+# Theme package. Run `gp-module theme validate <dir>` after editing.
+apiVersion: gameplane.local/theme/v1
+name: terminal-green
+version: 1.0.0
+displayName: Terminal Green
+author: Gameplane
+description: "Phosphor green, monospace, and compact corners."
+tags: [palette, light, dark]
+license: AGPL-3.0-only
+homepage: https://github.com/GameplanePanel/themes
+tokens:
+  light:
+    background: "#eff7f0"
+    foreground: "#183522"
+    surface: "#f9fff9"
+    surface-secondary: "#e6f2e8"
+    surface-tertiary: "#d8e9dc"
+    overlay: "#f9fff9"
+    accent: "#19713a"
+    accent-foreground: "#ffffff"
+    accent-soft: "#d0f0d8"
+    accent-soft-foreground: "#14572e"
+    muted: "#54705a"
+    border: "#bfd8c4"
+    focus: "#19713a"
+    link: "#176436"
+  dark:
+    background: "#080f0c"
+    foreground: "#ddfbe8"
+    surface: "#0e1913"
+    surface-secondary: "#0a130f"
+    surface-tertiary: "#14231a"
+    overlay: "#1b2d21"
+    accent: "#55e68b"
+    accent-foreground: "#062111"
+    accent-soft: "#143622"
+    accent-soft-foreground: "#8af2ae"
+    muted: "#9db9a5"
+    border: "#2b4935"
+    focus: "#55e68b"
+    link: "#7cf2a6"

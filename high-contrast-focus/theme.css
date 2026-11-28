@@ -1,0 +1,86 @@
+/* High Contrast Focus: official Gameplane theme. */
+/* ---------------------------------------------------------------- */
+/* 1. Stronger borders and muted text — both modes                   */
+/* ---------------------------------------------------------------- */
+
+:root,
+.light {
+  --border: #9ca3af !important;   /* gray-400 — clearly visible on white */
+  --separator: #9ca3af !important;
+  --field-border: #6b7280 !important; /* gray-500 — inputs read as fields */
+  --muted: #4b5563 !important;    /* gray-600 — 7.0:1 on white */
+}
+.dark {
+  --border: #6b7280 !important;   /* gray-500 — clearly visible on near-black */
+  --separator: #6b7280 !important;
+  --field-border: #9ca3af !important;
+  --muted: #c9ccd3 !important;    /* ~10:1 on the dark background */
+}
+/* Legacy preset variants redeclare these tokens with an extra
+   attribute selector that outranks the plain class selectors above —
+   restate them so the overlay wins there too. */
+.light[data-theme-preset="legacy"],
+[data-theme="light"][data-theme-preset="legacy"] {
+  --border: #9ca3af !important;
+  --separator: #9ca3af !important;
+  --field-border: #6b7280 !important;
+  --muted: #4b5563 !important;
+}
+.dark[data-theme-preset="legacy"],
+[data-theme="dark"][data-theme-preset="legacy"] {
+  --border: #6b7280 !important;
+  --separator: #6b7280 !important;
+  --field-border: #9ca3af !important;
+  --muted: #c9ccd3 !important;
+}
+
+/* ---------------------------------------------------------------- */
+/* 2. Unmissable keyboard focus                                      */
+/* ---------------------------------------------------------------- */
+/* A single global ring on every focusable element, in the theme's own
+   --focus color. outline (not box-shadow) so it also shows up in
+   forced-colors mode as a system-painted outline. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible,
+[role="link"]:focus-visible,
+[role="tab"]:focus-visible,
+[role="menuitem"]:focus-visible,
+[role="option"]:focus-visible,
+[role="switch"]:focus-visible,
+[role="checkbox"]:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--focus) !important;
+  outline-offset: 2px !important;
+}
+
+/* Table rows are focused by react-aria with a data attribute rather
+   than :focus-visible; the app already gives them a 2px ring — thicken
+   it to match. */
+.table__row:is(:focus-visible, [data-focus-visible="true"]) {
+  outline: 3px solid var(--focus) !important;
+  outline-offset: -2px !important;
+}
+
+/* Dialog inputs paint their focus as border + inset ring instead of an
+   outline (an outer outline would be clipped by the modal body) —
+   keep that pattern but make it 2px so it reads at the same weight. */
+.modal__dialog .input:focus-visible {
+  outline: none !important;
+  border-color: var(--accent) !important;
+  box-shadow: inset 0 0 0 2px var(--accent) !important;
+}
+
+/* ---------------------------------------------------------------- */
+/* 3. Underlined text links in page content                          */
+/* ---------------------------------------------------------------- */
+/* Scoped to <main> so sidebar/topbar navigation links stay clean, and
+   excluding .button anchors ("Create server" and friends) which are
+   already visually buttons. */
+main a:not(.button):not([role="button"]) {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

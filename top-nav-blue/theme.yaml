@@ -1,0 +1,41 @@
+# Theme package. Run `gp-module theme validate <dir>` after editing.
+apiVersion: gameplane.local/theme/v1
+name: top-nav-blue
+version: 1.0.0
+displayName: Top Nav Blue
+author: Gameplane
+description: "Moves the desktop sidebar into a horizontal bar above the header, with a blue accent."
+tags: [layout, light, dark]
+license: AGPL-3.0-only
+homepage: https://github.com/GameplanePanel/themes
+tokens:
+  light:
+    background: "#ffffff"
+    foreground: "#2a0f1e"
+    surface: "#fff7fb"
+    surface-secondary: "#f8dde9"
+    surface-tertiary: "#f8dde9"
+    overlay: "#fff7fb"
+    accent: "#1d4ed8"
+    accent-foreground: "#ffffff"
+    accent-soft: "#dbeafe"
+    accent-soft-foreground: "#1e3a8a"
+    muted: "#6e5262"
+    border: "#efc3d6"
+    focus: "#1d4ed8"
+    link: "#1d4ed8"
+  dark:
+    background: "#121114"
+    foreground: "#f5f3f7"
+    surface: "#1c1a20"
+    surface-secondary: "#17151a"
+    surface-tertiary: "#141317"
+    overlay: "#201e24"
+    accent: "#60a5fa"
+    accent-foreground: "#0b1120"
+    accent-soft: "#1e3a5f"
+    accent-soft-foreground: "#bfdbfe"
+    muted: "#9e98a6"
+    border: "#2c2932"
+    focus: "#60a5fa"
+    link: "#60a5fa"

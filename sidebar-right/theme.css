@@ -1,0 +1,73 @@
+/* Sidebar Right: official Gameplane theme. */
+/* ---------------------------------------------------------------- */
+/* 1. Move the desktop sidebar to the right edge (>= 1024px)        */
+/* ---------------------------------------------------------------- */
+
+@media (min-width: 1024px) {
+  /* The AppShell root (web/src/components/ui/AppShell.tsx) is already a
+     row flexbox, so `order` alone re-sequences its two children. It is
+     pinned here defensively: the move below only makes sense on the
+     horizontal axis, and pinning makes the intent obvious. No
+     !important is needed — unlayered overlay rules already outrank the
+     app's layered utilities on ties, and this declaration matches the
+     app default rather than fighting it. */
+  div:has(> [data-testid="app-shell-sidebar"]) {
+    flex-direction: row;
+  }
+
+  /* The sidebar wrapper goes LAST in visual order, which on a row
+     flexbox places it at the right edge. `order` is used instead of
+     flipping the root to row-reverse because order only re-sequences
+     the items — row-reverse would also mirror the inline axis (start/
+     end alignment and auto margins swap sides), which can shift
+     content in ways this theme does not intend. Width, height, and the
+     internal column layout are deliberately left untouched: the app
+     pins lg:w-[260px] on this wrapper and h-full on the aside inside
+     it, and neither depends on which edge the sidebar sits on. */
+  [data-testid="app-shell-sidebar"] {
+    order: 2;
+  }
+
+  /* The content column (header + page content) goes FIRST. It is the
+     wrapper's adjacent sibling in AppShell, so the `+` combinator is
+     enough — no :has() needed here. Both orders are set explicitly
+     rather than relying on the 0 default so the visual left-to-right
+     contract is stated in one place. Note that flex `order` changes
+     VISUAL order only: DOM order, tab order, and the accessibility
+     tree are unaffected, so the nav landmark still reads first to
+     keyboard and screen-reader users even though it now renders on
+     the right. */
+  [data-testid="app-shell-sidebar"] + div {
+    order: 1;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* 2. Swap the sidebar's edge separator to its new inner side       */
+/* ---------------------------------------------------------------- */
+
+@media (min-width: 1024px) {
+  /* The aside pins its separator with the Tailwind utilities
+     border-r border-border (web/src/components/ui/Sidebar.tsx). On
+     the right edge that line would sit against the screen's right
+     border, so drop it and draw the separator on the side that now
+     faces the content. The !important on border-right mirrors the
+     defensive style of the layout examples: it beats the utility even
+     if specificity ever stops being enough on its own. The color
+     comes from the --border token, so it stays consistent with
+     whatever palette is active. */
+  [data-testid="app-shell-sidebar"] > aside[aria-label="Sidebar"] {
+    border-right: none !important;
+    border-left: 1px solid var(--border);
+  }
+
+  /* The logo/cluster-name header block (first child of the aside) has
+     a border-BOTTOM and the footer block has a border-TOP. Both stay
+     exactly where they are: unlike the top-nav-blue.css example,
+     which turned the sidebar into a horizontal bar and had to swap
+     those horizontal borders for vertical ones, this theme keeps the
+     sidebar a vertical column — only its position in the row changes.
+     Horizontal separators remain correct between stacked blocks, and
+     the mobile drawer (which shares this markup but renders outside
+     the wrapper scoped above) is still untouched. */
+}

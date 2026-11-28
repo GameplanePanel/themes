@@ -1,0 +1,41 @@
+# Theme package. Run `gp-module theme validate <dir>` after editing.
+apiVersion: gameplane.local/theme/v1
+name: nord
+version: 1.0.0
+displayName: Nord
+author: Gameplane
+description: "Nord: Snow Storm in light mode and Polar Night in dark mode."
+tags: [palette, light, dark]
+license: AGPL-3.0-only
+homepage: https://github.com/GameplanePanel/themes
+tokens:
+  light:
+    background: "#eceff4"
+    foreground: "#2e3440"
+    surface: "#e5e9f0"
+    surface-secondary: "#d8dee9"
+    surface-tertiary: "#ccd5e1"
+    overlay: "#e5e9f0"
+    accent: "#88c0d0"
+    accent-foreground: "#2e3440"
+    accent-soft: "#d8e6ee"
+    accent-soft-foreground: "#3b6b7d"
+    muted: "#4c566a"
+    border: "#d8dee9"
+    focus: "#88c0d0"
+    link: "#81a1c1"
+  dark:
+    background: "#2e3440"
+    foreground: "#d8dee9"
+    surface: "#3b4252"
+    surface-secondary: "#434c5e"
+    surface-tertiary: "#333a47"
+    overlay: "#3b4252"
+    accent: "#88c0d0"
+    accent-foreground: "#2e3440"
+    accent-soft: "#3d5462"
+    accent-soft-foreground: "#a8d3e0"
+    muted: "#9aa2b4"
+    border: "#434c5e"
+    focus: "#88c0d0"
+    link: "#81a1c1"

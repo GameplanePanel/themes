@@ -1,0 +1,41 @@
+# Theme package. Run `gp-module theme validate <dir>` after editing.
+apiVersion: gameplane.local/theme/v1
+name: arcade-neon
+version: 1.0.0
+displayName: Arcade Neon
+author: Gameplane
+description: "Electric violet with a cyan focus ring, in both modes."
+tags: [palette, light, dark]
+license: AGPL-3.0-only
+homepage: https://github.com/GameplanePanel/themes
+tokens:
+  light:
+    background: "#faf5ff"
+    foreground: "#271033"
+    surface: "#fffaff"
+    surface-secondary: "#f5eafd"
+    surface-tertiary: "#eeddf8"
+    overlay: "#fffaff"
+    accent: "#a21caf"
+    accent-foreground: "#ffffff"
+    accent-soft: "#f5d0fe"
+    accent-soft-foreground: "#701a75"
+    muted: "#70567c"
+    border: "#ddc4eb"
+    focus: "#a21caf"
+    link: "#86198f"
+  dark:
+    background: "#100b1d"
+    foreground: "#f6edff"
+    surface: "#1b1030"
+    surface-secondary: "#160d27"
+    surface-tertiary: "#24143a"
+    overlay: "#281740"
+    accent: "#e879f9"
+    accent-foreground: "#21072b"
+    accent-soft: "#3a1550"
+    accent-soft-foreground: "#f0abfc"
+    muted: "#b8a3cb"
+    border: "#4b2862"
+    focus: "#22d3ee"
+    link: "#67e8f9"

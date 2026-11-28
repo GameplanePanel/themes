@@ -1,0 +1,201 @@
+#!/usr/bin/env bash
+# build.sh — validate, push and sign Gameplane theme packages.
+#
+# Each theme lives in <name>/{theme.yaml, theme.css, previews/}. This script
+# wraps `gp-module theme validate` and `gp-module theme package --push`, so a
+# theme reaches a registry only after it passes every package rule.
+#
+# Usage:
+#   ./build.sh validate                      # every theme
+#   ./build.sh validate --name nord
+#   ./build.sh push --registry ghcr.io/gameplanepanel/gameplane-themes
+#   ./build.sh push --registry localhost:5001/themes --name nord --plain-http
+#   ./build.sh push --registry $REG --sign --tlog-upload --skip-existing   # official release
+#
+# A theme is pushed to <registry>/<name>:<version>, the version read from its
+# theme.yaml.
+#
+# Required: gp-module in PATH (or GP_MODULE=/path/to/gp-module), built from
+#   GameplanePanel/Gameplane (go build ./gp-module/cmd/gp-module).
+# For push: oras >= 1.2.0 (https://oras.land/docs/installation)
+# For --sign: cosign >= 2.0 (https://docs.sigstore.dev/cosign/installation)
+#   Signing stays on cosign's classic signature format
+#   (--new-bundle-format=false --use-signing-config=false) because that is the
+#   format the panel's keyed verifier reads. It is the same key pair and the
+#   same flags as the official modules.
+
+set -euo pipefail
+
+GP_MODULE="${GP_MODULE:-gp-module}"
+
+usage() {
+  cat <<USAGE
+Usage: $0 <validate|push> [flags]
+
+Commands:
+  validate           Run every theme package rule; no registry needed
+  push               Validate, then push each theme to <registry>/<name>:<version>
+
+Flags:
+  --name <name>      Only this theme (default: every folder with a theme.yaml)
+  --registry <ref>   Registry prefix, e.g. ghcr.io/gameplanepanel/gameplane-themes   [push, required]
+  --plain-http       Use plain HTTP (for local registries)                           [push]
+  --skip-existing    Leave a theme alone when <registry>/<name>:<version> is already
+                     published, so a release only pushes new versions                [push]
+  --sign             cosign-sign each pushed theme by its manifest digest            [push]
+  --tlog-upload      With --sign, also record the signature in the public Rekor
+                     transparency log (for official releases)                        [push]
+
+With --sign, set COSIGN_PRIVATE_KEY to the PEM private key (and COSIGN_PASSWORD
+if it is encrypted). Without --tlog-upload the signature is offline, which the
+panel verifies with the source's public key.
+USAGE
+}
+
+cmd="${1:-}"
+shift || true
+case "$cmd" in
+  validate|push) ;;
+  ""|-h|--help) usage; exit 0 ;;
+  *) echo "unknown command: $cmd" >&2; usage; exit 2 ;;
+esac
+
+REGISTRY=""
+TARGET=""
+PLAIN_HTTP=0
+SKIP_EXISTING=0
+SIGN=0
+TLOG_UPLOAD=0
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --registry)
+      [[ $# -ge 2 ]] || { echo "--registry needs a value" >&2; exit 2; }
+      REGISTRY="${2%/}"; shift 2 ;;
+    --name)
+      [[ $# -ge 2 ]] || { echo "--name needs a value" >&2; exit 2; }
+      TARGET="${2%/}"; shift 2 ;;
+    --plain-http)  PLAIN_HTTP=1;  shift ;;
+    --skip-existing) SKIP_EXISTING=1; shift ;;
+    --sign)        SIGN=1;        shift ;;
+    --tlog-upload) TLOG_UPLOAD=1; shift ;;
+    -h|--help)     usage; exit 0 ;;
+    *) echo "unknown flag: $1" >&2; usage; exit 2 ;;
+  esac
+done
+
+command -v "$GP_MODULE" >/dev/null || { echo "gp-module not in PATH (set GP_MODULE to its path)" >&2; exit 2; }
+
+if [[ "$cmd" == "push" ]]; then
+  [[ -n "$REGISTRY" ]] || { echo "--registry required" >&2; exit 2; }
+  command -v oras >/dev/null || { echo "oras not in PATH" >&2; exit 2; }
+  if (( SIGN )); then
+    command -v cosign >/dev/null || { echo "cosign not in PATH (required for --sign)" >&2; exit 2; }
+    [[ -n "${COSIGN_PRIVATE_KEY:-}" ]] || { echo "--sign requires COSIGN_PRIVATE_KEY (PEM private key) in the environment" >&2; exit 2; }
+  elif (( TLOG_UPLOAD )); then
+    echo "--tlog-upload has no effect without --sign" >&2; exit 2
+  fi
+else
+  if [[ -n "$REGISTRY" ]] || (( PLAIN_HTTP || SKIP_EXISTING || SIGN || TLOG_UPLOAD )); then
+    echo "validate takes only --name" >&2; exit 2
+  fi
+fi
+
+# Resolve the themes dir from the script's location, so callers can run this
+# from anywhere.
+THEMES_DIR="$(cd "$(dirname "$0")" && pwd)"
+
+# ymv: extract a top-level YAML scalar by key. Good enough for the name and
+# version of a theme.yaml, which gp-module has already decoded strictly.
+ymv() {
+  local file="$1" key="$2"
+  awk -v k="^$key:" '$0 ~ k {sub(/^[^:]+:[ \t]*/, ""); sub(/[ \t]+#.*$/, ""); gsub(/^["'"'"']|["'"'"']$/, ""); print; exit}' "$file"
+}
+
+validate_one() {
+  local name="$1"
+  local dir="$THEMES_DIR/$name"
+  [[ -f "$dir/theme.yaml" ]] || { echo "$name: no theme.yaml" >&2; return 1; }
+  local declared
+  declared="$(ymv "$dir/theme.yaml" name)"
+  [[ "$declared" == "$name" ]] || {
+    echo "$name: theme.yaml#name=$declared does not match directory $name" >&2
+    return 1
+  }
+  "$GP_MODULE" theme validate "$dir"
+}
+
+push_one() {
+  local name="$1"
+  local dir="$THEMES_DIR/$name"
+  validate_one "$name"
+
+  local version
+  version="$(ymv "$dir/theme.yaml" version)"
+  [[ -n "$version" ]] || { echo "$name: theme.yaml is missing version" >&2; return 1; }
+  local ref="$REGISTRY/$name:$version"
+
+  if (( SKIP_EXISTING )); then
+    # A published version is never overwritten: change the theme, bump its version.
+    local eargs=( resolve )
+    (( PLAIN_HTTP )) && eargs+=( --plain-http )
+    if oras "${eargs[@]}" "$ref" >/dev/null 2>&1; then
+      echo ">> $ref is already published, skipping"
+      return 0
+    fi
+  fi
+
+  echo ">> pushing $ref"
+  local pargs=( theme package "$dir" --push "$REGISTRY" )
+  (( PLAIN_HTTP )) && pargs+=( --plain-http )
+  "$GP_MODULE" "${pargs[@]}"
+
+  if (( SIGN )); then
+    # Sign the manifest digest, never the tag: a tag can be moved.
+    local rargs=( resolve )
+    (( PLAIN_HTTP )) && rargs+=( --plain-http )
+    local digest
+    digest="$(oras "${rargs[@]}" "$ref")"
+    [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "$name: could not resolve the pushed manifest digest of $ref" >&2; return 1; }
+    echo ">> signing $REGISTRY/$name@$digest"
+    local sargs=( sign --key env://COSIGN_PRIVATE_KEY --yes
+                  --new-bundle-format=false --use-signing-config=false )
+    if (( TLOG_UPLOAD )); then
+      echo ">> (recording signature in the public Rekor transparency log)"
+    else
+      sargs+=( --tlog-upload=false )
+    fi
+    (( PLAIN_HTTP )) && sargs+=( --allow-http-registry )
+    cosign "${sargs[@]}" "$REGISTRY/$name@$digest"
+  fi
+}
+
+run_one() {
+  if [[ "$cmd" == "push" ]]; then push_one "$1"; else validate_one "$1"; fi
+}
+
+if [[ -n "$TARGET" ]]; then
+  run_one "$TARGET"
+  exit 0
+fi
+
+failed=0
+count=0
+for d in "$THEMES_DIR"/*/; do
+  name="$(basename "$d")"
+  [[ -f "$d/theme.yaml" ]] || continue
+  count=$((count + 1))
+  if [[ "$cmd" == "push" ]]; then
+    # A failed push stops the release: later themes are not published half-signed.
+    push_one "$name"
+  else
+    validate_one "$name" || failed=$((failed + 1))
+  fi
+done
+
+(( count > 0 )) || { echo "no theme folders found under $THEMES_DIR" >&2; exit 1; }
+if (( failed > 0 )); then
+  echo "$failed of $count themes are invalid" >&2
+  exit 1
+fi
+echo "$count themes ok"

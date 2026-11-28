@@ -1,0 +1,41 @@
+# Theme package. Run `gp-module theme validate <dir>` after editing.
+apiVersion: gameplane.local/theme/v1
+name: solarized
+version: 1.0.0
+displayName: Solarized
+author: Gameplane
+description: "The Solarized palette in both modes."
+tags: [palette, light, dark]
+license: AGPL-3.0-only
+homepage: https://github.com/GameplanePanel/themes
+tokens:
+  light:
+    background: "#fdf6e3"
+    foreground: "#586e75"
+    surface: "#fffcf0"
+    surface-secondary: "#eee8d5"
+    surface-tertiary: "#e3dcc4"
+    overlay: "#fffcf0"
+    accent: "#2aa198"
+    accent-foreground: "#002b36"
+    accent-soft: "#d9efea"
+    accent-soft-foreground: "#0f5952"
+    muted: "#657b83"
+    border: "#d6cdb0"
+    focus: "#2aa198"
+    link: "#268bd2"
+  dark:
+    background: "#002b36"
+    foreground: "#93a1a1"
+    surface: "#073642"
+    surface-secondary: "#05313d"
+    surface-tertiary: "#03242d"
+    overlay: "#073642"
+    accent: "#2aa198"
+    accent-foreground: "#002b36"
+    accent-soft: "#0e4a47"
+    accent-soft-foreground: "#8adfd6"
+    muted: "#657b83"
+    border: "#134653"
+    focus: "#2aa198"
+    link: "#268bd2"

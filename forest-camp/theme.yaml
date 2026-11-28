@@ -1,0 +1,41 @@
+# Theme package. Run `gp-module theme validate <dir>` after editing.
+apiVersion: gameplane.local/theme/v1
+name: forest-camp
+version: 1.0.0
+displayName: Forest Camp
+author: Gameplane
+description: "Pine, fern, and natural warmth."
+tags: [palette, light, dark]
+license: AGPL-3.0-only
+homepage: https://github.com/GameplanePanel/themes
+tokens:
+  light:
+    background: "#f4f6ed"
+    foreground: "#1d2c1d"
+    surface: "#fbfcf6"
+    surface-secondary: "#edf1e4"
+    surface-tertiary: "#e0e8d6"
+    overlay: "#fbfcf6"
+    accent: "#477c2c"
+    accent-foreground: "#ffffff"
+    accent-soft: "#dceecb"
+    accent-soft-foreground: "#345c23"
+    muted: "#5c6d58"
+    border: "#cbd7bf"
+    focus: "#477c2c"
+    link: "#356b27"
+  dark:
+    background: "#101710"
+    foreground: "#edf4e8"
+    surface: "#19221a"
+    surface-secondary: "#141c15"
+    surface-tertiary: "#202b20"
+    overlay: "#29372a"
+    accent: "#a3d977"
+    accent-foreground: "#1a2a10"
+    accent-soft: "#293c23"
+    accent-soft-foreground: "#c5ed9f"
+    muted: "#b0bea9"
+    border: "#3a4b39"
+    focus: "#b8e986"
+    link: "#b5e7a0"

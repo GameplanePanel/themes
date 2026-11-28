@@ -1,0 +1,21 @@
+/* No Motion: official Gameplane theme. */
+/* ---------------------------------------------------------------- */
+/* 1. Near-zero every transition and animation, app-wide             */
+/* ---------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important; /* stop loops, not just slow them */
+  scroll-behavior: auto !important; /* also covers inner scroll containers */
+}
+
+/* ---------------------------------------------------------------- */
+/* 2. Instant anchor / history scrolling                             */
+/* ---------------------------------------------------------------- */
+
+html {
+  scroll-behavior: auto;
+}
