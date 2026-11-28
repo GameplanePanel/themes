@@ -1,0 +1,41 @@
+# Theme package. Run `gp-module theme validate <dir>` after editing.
+apiVersion: gameplane.local/theme/v1
+name: arctic-blue
+version: 1.0.0
+displayName: Arctic Blue
+author: Gameplane
+description: "Cool slate surfaces and glacial blue."
+tags: [palette, light, dark]
+license: AGPL-3.0-only
+homepage: https://github.com/GameplanePanel/themes
+tokens:
+  light:
+    background: "#f1f6fa"
+    foreground: "#1d3040"
+    surface: "#fbfdff"
+    surface-secondary: "#eaf1f6"
+    surface-tertiary: "#dce7ef"
+    overlay: "#fbfdff"
+    accent: "#176ba0"
+    accent-foreground: "#ffffff"
+    accent-soft: "#d2ecfb"
+    accent-soft-foreground: "#15557d"
+    muted: "#5b7180"
+    border: "#c4d4df"
+    focus: "#176ba0"
+    link: "#155e8e"
+  dark:
+    background: "#101821"
+    foreground: "#edf5fc"
+    surface: "#182430"
+    surface-secondary: "#131e29"
+    surface-tertiary: "#202e3c"
+    overlay: "#293b4b"
+    accent: "#7dc8ff"
+    accent-foreground: "#09243a"
+    accent-soft: "#203d54"
+    accent-soft-foreground: "#a6dcff"
+    muted: "#adbfcd"
+    border: "#3a5062"
+    focus: "#8bd4ff"
+    link: "#91d5ff"

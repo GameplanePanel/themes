@@ -1,0 +1,41 @@
+# Theme package. Run `gp-module theme validate <dir>` after editing.
+apiVersion: gameplane.local/theme/v1
+name: cyberpunk-neon
+version: 1.0.0
+displayName: Cyberpunk Neon
+author: Gameplane
+description: "Neon magenta and cyan on near-black, with a restrained glow in dark mode."
+tags: [overhaul, light, dark]
+license: AGPL-3.0-only
+homepage: https://github.com/GameplanePanel/themes
+tokens:
+  light:
+    background: "#f6f6fa"
+    foreground: "#1a1a2e"
+    surface: "#ffffff"
+    surface-secondary: "#efeff6"
+    surface-tertiary: "#e6e5f0"
+    overlay: "#ffffff"
+    accent: "#c2185b"
+    accent-foreground: "#ffffff"
+    accent-soft: "#fce4ef"
+    accent-soft-foreground: "#9d174d"
+    muted: "#4a4a60"
+    border: "#d5d3e6"
+    focus: "#057180"
+    link: "#057180"
+  dark:
+    background: "#0a0a12"
+    foreground: "#e6e6f2"
+    surface: "#12121f"
+    surface-secondary: "#0e0e19"
+    surface-tertiary: "#08080f"
+    overlay: "#181828"
+    accent: "#ff2a6d"
+    accent-foreground: "#0f0008"
+    accent-soft: "#33101f"
+    accent-soft-foreground: "#ff8ac4"
+    muted: "#9a9ac0"
+    border: "#2e2e4a"
+    focus: "#05d9e8"
+    link: "#05d9e8"

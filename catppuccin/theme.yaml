@@ -1,0 +1,41 @@
+# Theme package. Run `gp-module theme validate <dir>` after editing.
+apiVersion: gameplane.local/theme/v1
+name: catppuccin
+version: 1.0.0
+displayName: Catppuccin
+author: Gameplane
+description: "Catppuccin Latte in light mode and Mocha in dark mode."
+tags: [palette, light, dark]
+license: AGPL-3.0-only
+homepage: https://github.com/GameplanePanel/themes
+tokens:
+  light:
+    background: "#eff1f5"
+    foreground: "#4c4f69"
+    surface: "#ffffff"
+    surface-secondary: "#e6e9ef"
+    surface-tertiary: "#dce0e8"
+    overlay: "#ffffff"
+    accent: "#8839ef"
+    accent-foreground: "#ffffff"
+    accent-soft: "#eee6fa"
+    accent-soft-foreground: "#6d28c9"
+    muted: "#6c6f85"
+    border: "#ccd0da"
+    focus: "#8839ef"
+    link: "#1e66f5"
+  dark:
+    background: "#1e1e2e"
+    foreground: "#cdd6f4"
+    surface: "#313244"
+    surface-secondary: "#181825"
+    surface-tertiary: "#11111b"
+    overlay: "#313244"
+    accent: "#cba6f9"
+    accent-foreground: "#11111b"
+    accent-soft: "#322f49"
+    accent-soft-foreground: "#cba6f9"
+    muted: "#a6adc8"
+    border: "#45475a"
+    focus: "#cba6f9"
+    link: "#89b4fa"

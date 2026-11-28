@@ -1,0 +1,41 @@
+# Theme package. Run `gp-module theme validate <dir>` after editing.
+apiVersion: gameplane.local/theme/v1
+name: lavender-dream
+version: 1.0.0
+displayName: Lavender Dream
+author: Gameplane
+description: "Lilac surfaces, violet controls, and generous corners."
+tags: [palette, light, dark]
+license: AGPL-3.0-only
+homepage: https://github.com/GameplanePanel/themes
+tokens:
+  light:
+    background: "#f8f5ff"
+    foreground: "#302348"
+    surface: "#fefcff"
+    surface-secondary: "#f0eaff"
+    surface-tertiary: "#e6dcfa"
+    overlay: "#fefcff"
+    accent: "#7043c2"
+    accent-foreground: "#ffffff"
+    accent-soft: "#e6d9ff"
+    accent-soft-foreground: "#50318b"
+    muted: "#6e6082"
+    border: "#d5c8eb"
+    focus: "#7043c2"
+    link: "#6035ae"
+  dark:
+    background: "#171321"
+    foreground: "#f4efff"
+    surface: "#211b30"
+    surface-secondary: "#1b1728"
+    surface-tertiary: "#29223a"
+    overlay: "#332a49"
+    accent: "#c4a7ff"
+    accent-foreground: "#241440"
+    accent-soft: "#382c51"
+    accent-soft-foreground: "#dcc8ff"
+    muted: "#b6abc9"
+    border: "#49405e"
+    focus: "#d4bcff"
+    link: "#d0bdff"

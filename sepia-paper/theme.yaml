@@ -1,0 +1,41 @@
+# Theme package. Run `gp-module theme validate <dir>` after editing.
+apiVersion: gameplane.local/theme/v1
+name: sepia-paper
+version: 1.0.0
+displayName: Sepia Paper
+author: Gameplane
+description: "Warm e-reader paper tones."
+tags: [palette, light, dark]
+license: AGPL-3.0-only
+homepage: https://github.com/GameplanePanel/themes
+tokens:
+  light:
+    background: "#f5efe0"
+    foreground: "#433422"
+    surface: "#efe7d3"
+    surface-secondary: "#e7dcc3"
+    surface-tertiary: "#ddd0b0"
+    overlay: "#efe7d3"
+    accent: "#8b5e34"
+    accent-foreground: "#f7efdc"
+    accent-soft: "#ece1c6"
+    accent-soft-foreground: "#6b4a26"
+    muted: "#7a6a52"
+    border: "#d5c9a8"
+    focus: "#8b5e34"
+    link: "#9a3412"
+  dark:
+    background: "#1c1813"
+    foreground: "#e8dcc4"
+    surface: "#282219"
+    surface-secondary: "#231d15"
+    surface-tertiary: "#191510"
+    overlay: "#2e2820"
+    accent: "#d4a26a"
+    accent-foreground: "#1c1813"
+    accent-soft: "#3a2e1e"
+    accent-soft-foreground: "#e8c493"
+    muted: "#a3937a"
+    border: "#4a4136"
+    focus: "#d4a26a"
+    link: "#e0a877"

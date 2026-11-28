@@ -1,0 +1,41 @@
+# Theme package. Run `gp-module theme validate <dir>` after editing.
+apiVersion: gameplane.local/theme/v1
+name: ocean-deep
+version: 1.0.0
+displayName: Ocean Deep
+author: Gameplane
+description: "Dark-first abyssal navy with a cyan accent."
+tags: [palette, light, dark]
+license: AGPL-3.0-only
+homepage: https://github.com/GameplanePanel/themes
+tokens:
+  light:
+    background: "#f0f9ff"
+    foreground: "#0c2d48"
+    surface: "#e0f2fe"
+    surface-secondary: "#cbe6fd"
+    surface-tertiary: "#b9dcfb"
+    overlay: "#e0f2fe"
+    accent: "#0e7490"
+    accent-foreground: "#ffffff"
+    accent-soft: "#cffafe"
+    accent-soft-foreground: "#155e75"
+    muted: "#4a6b8a"
+    border: "#b4d7f3"
+    focus: "#0e7490"
+    link: "#0369a1"
+  dark:
+    background: "#f0f9ff"
+    foreground: "#0c2d48"
+    surface: "#e0f2fe"
+    surface-secondary: "#cbe6fd"
+    surface-tertiary: "#b9dcfb"
+    overlay: "#e0f2fe"
+    accent: "#0e7490"
+    accent-foreground: "#ffffff"
+    accent-soft: "#cffafe"
+    accent-soft-foreground: "#155e75"
+    muted: "#4a6b8a"
+    border: "#b4d7f3"
+    focus: "#0e7490"
+    link: "#0369a1"

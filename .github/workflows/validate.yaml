@@ -1,0 +1,55 @@
+name: validate themes
+
+# Runs every theme folder through `gp-module theme validate` (the same rules
+# the panel applies when it indexes and installs a theme), on every pull
+# request and on pushes to master. gp-module is built from the pinned
+# GameplanePanel/Gameplane commit below; bump GAMEPLANE_REF when the theme
+# package rules change there.
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GAMEPLANE_REF: 380e2718d1859e68e2d7b9a476b2f64557764860 # master
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: check out Gameplane (gp-module source)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: GameplanePanel/Gameplane
+          ref: ${{ env.GAMEPLANE_REF }}
+          path: .gameplane
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: .gameplane/gp-module/go.mod
+          cache-dependency-path: .gameplane/gp-module/go.sum
+
+      - name: build gp-module
+        run: |
+          cd .gameplane/gp-module
+          GOWORK=off go build -o "$RUNNER_TEMP/gp-module" ./cmd/gp-module
+
+      - name: check build.sh syntax
+        run: bash -n build.sh
+
+      - name: validate every theme
+        run: GP_MODULE="$RUNNER_TEMP/gp-module" ./build.sh validate

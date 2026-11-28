@@ -1,0 +1,41 @@
+# Theme package. Run `gp-module theme validate <dir>` after editing.
+apiVersion: gameplane.local/theme/v1
+name: pastel-sakura
+version: 1.0.0
+displayName: Pastel Sakura
+author: Gameplane
+description: "Light-first soft cherry-blossom pastel."
+tags: [palette, light, dark]
+license: AGPL-3.0-only
+homepage: https://github.com/GameplanePanel/themes
+tokens:
+  light:
+    background: "#fdf2f8"
+    foreground: "#2a0f1e"
+    surface: "#fce7f3"
+    surface-secondary: "#f9d9e8"
+    surface-tertiary: "#f5c2da"
+    overlay: "#fdf6fa"
+    accent: "#db2777"
+    accent-foreground: "#ffffff"
+    accent-soft: "#fce7f3"
+    accent-soft-foreground: "#9d174d"
+    muted: "#9d5c7d"
+    border: "#fbcfe8"
+    focus: "#db2777"
+    link: "#be185d"
+  dark:
+    background: "#1f1018"
+    foreground: "#f5f3f7"
+    surface: "#2b1a24"
+    surface-secondary: "#241219"
+    surface-tertiary: "#1a0d13"
+    overlay: "#2b1a24"
+    accent: "#f9a8d4"
+    accent-foreground: "#4a0e29"
+    accent-soft: "#4a2438"
+    accent-soft-foreground: "#fbcfe8"
+    muted: "#b08ca0"
+    border: "#4a2c3c"
+    focus: "#f9a8d4"
+    link: "#f472b6"

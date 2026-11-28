@@ -1,0 +1,100 @@
+name: release
+
+# On a v* tag, pushes every theme version that is not published yet to
+# ghcr.io/gameplanepanel/gameplane-themes/<name>:<version> and signs it with
+# the project cosign key (the same key pair as the official modules; the public
+# half is signing/cosign.pub in GameplanePanel/Gameplane). A theme whose
+# version is already published is left alone: change the theme, bump its
+# version in theme.yaml, then tag.
+#
+# Needs in this repository: the `release-signing` environment with the secrets
+# COSIGN_PRIVATE_KEY and COSIGN_PASSWORD.
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  GAMEPLANE_REF: 380e2718d1859e68e2d7b9a476b2f64557764860 # master
+
+jobs:
+  themes:
+    name: push & sign theme packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    environment: release-signing
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Signing is mandatory: fail rather than publish unsigned themes.
+      - name: require signing key
+        env:
+          COSIGN_PRIVATE_KEY: ${{ secrets.COSIGN_PRIVATE_KEY }}
+        run: |
+          if [ -z "$COSIGN_PRIVATE_KEY" ]; then
+            echo "::error::COSIGN_PRIVATE_KEY is required for official theme publishing"
+            exit 1
+          fi
+
+      - name: check out Gameplane (gp-module source)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: GameplanePanel/Gameplane
+          ref: ${{ env.GAMEPLANE_REF }}
+          path: .gameplane
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: .gameplane/gp-module/go.mod
+          cache-dependency-path: .gameplane/gp-module/go.sum
+
+      - name: build gp-module
+        run: |
+          cd .gameplane/gp-module
+          GOWORK=off go build -o "$RUNNER_TEMP/gp-module" ./cmd/gp-module
+
+      - name: install oras
+        uses: oras-project/setup-oras@ac735097e22fe643015b0d19645f7c9a69942128 # v2.0.4
+
+      - name: install cosign
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+        with:
+          cosign-release: 'v3.1.2'
+
+      - name: refresh sigstore trust root
+        run: cosign initialize
+
+      - name: login to registry
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # --tlog-upload records each signature in the public Rekor transparency
+      # log, as the module release does.
+      - name: push & sign themes
+        env:
+          COSIGN_PRIVATE_KEY: ${{ secrets.COSIGN_PRIVATE_KEY }}
+          COSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}
+          GP_MODULE: ${{ runner.temp }}/gp-module
+          REPOSITORY_OWNER: ${{ github.repository_owner }}
+        run: |
+          owner_lc="$(echo "$REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')"
+          ./build.sh push \
+            --registry "ghcr.io/${owner_lc}/gameplane-themes" \
+            --sign --tlog-upload --skip-existing

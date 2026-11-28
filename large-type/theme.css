@@ -1,0 +1,34 @@
+/* Large Type: official Gameplane theme. */
+/* ---------------------------------------------------------------- */
+/* 1. Global scale — enlarge every rem-based utility at once         */
+/* ---------------------------------------------------------------- */
+
+html {
+  font-size: 18px; /* default is 16px; 18/16 = 1.125x everywhere */
+}
+
+/* ---------------------------------------------------------------- */
+/* 2. Px-pinned geometry that does not follow the root font size     */
+/* ---------------------------------------------------------------- */
+
+/* Modal dialog geometry (pinned to 20px padding / 16px gaps in
+   globals.css for the design scale) — re-pin proportionally larger. */
+.modal__dialog {
+  padding: 22px;
+}
+.modal__body {
+  gap: 18px;
+  padding: 14px 0 0;
+}
+.modal__footer {
+  padding: 18px 0 0;
+  gap: 8px;
+}
+
+/* Dialog field controls are pinned to 36px tall in globals.css for the
+   design scale — raise them to 40px to match the roomier dialogs (and
+   to stay a comfortable touch/click target at the larger scale). */
+.modal__dialog .input,
+.modal__dialog .select__trigger {
+  height: 40px;
+}

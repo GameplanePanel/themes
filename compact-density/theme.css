@@ -1,0 +1,33 @@
+/* Compact Density: official Gameplane theme. */
+/* ---------------------------------------------------------------- */
+/* 1. Global scale — shrink every rem-based utility at once          */
+/* ---------------------------------------------------------------- */
+
+html {
+  font-size: 14px; /* default is 16px; 14/16 = 0.875x everywhere */
+}
+
+/* ---------------------------------------------------------------- */
+/* 2. Px-pinned geometry that does not follow the root font size     */
+/* ---------------------------------------------------------------- */
+
+/* Modal dialog geometry (pinned to 20px padding / 16px gaps in
+   globals.css for the design scale) — re-pin proportionally tighter. */
+.modal__dialog {
+  padding: 14px;
+}
+.modal__body {
+  gap: 12px;
+  padding: 12px 0 0;
+}
+.modal__footer {
+  padding: 14px 0 0;
+  gap: 6px;
+}
+
+/* Dialog field controls are pinned to 36px tall in globals.css for the
+   design scale — drop them to 32px to match the denser dialogs. */
+.modal__dialog .input,
+.modal__dialog .select__trigger {
+  height: 32px;
+}
