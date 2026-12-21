@@ -1,13 +1,15 @@
 # Theme package. Run `gp-module theme validate <dir>` after editing.
 apiVersion: gameplane.local/theme/v1
 name: forest-camp
-version: 1.0.0
+version: 1.0.1
 displayName: Forest Camp
 author: Gameplane
 description: "Pine, fern, and natural warmth."
 tags: [palette, light, dark]
 license: AGPL-3.0-only
 homepage: https://github.com/GameplanePanel/themes
+changelog: |
+  1.0.1: the theme's corner shape now applies in light mode too, not only in dark mode.
 tokens:
   light:
     background: "#f4f6ed"

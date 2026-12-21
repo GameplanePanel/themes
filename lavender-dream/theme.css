@@ -48,4 +48,8 @@ html.light[data-theme][data-theme-preset][data-theme-type] {
   --field-placeholder: #7a6b8e;
   --focus: #7043c2;
   --link: #6035ae;
+  --radius: 18px;
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --field-radius: 12px;
 }

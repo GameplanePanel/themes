@@ -50,4 +50,8 @@ html.light[data-theme][data-theme-preset][data-theme-type] {
   --focus: #19713a;
   --link: #176436;
   --font-sans: "IBM Plex Mono", "Cascadia Code", ui-monospace, monospace;
+  --radius: 2px;
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --field-radius: 2px;
 }
