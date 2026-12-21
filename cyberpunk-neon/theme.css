@@ -204,7 +204,7 @@
    to .dark — a magenta halo reads as neon against the near-black
    background but as a smudge on the light "day city" palette. The
    alpha stays around 0.3: a glow you notice, not a light source. */
-.dark .button[data-variant="primary"] {
+.dark .button--primary {
   box-shadow:
     0 0 12px rgba(255, 42, 109, 0.3),
     0 0 3px rgba(255, 42, 109, 0.3);
@@ -246,7 +246,7 @@
    switches off. (The card goes fully flat too — this overlay also
    took over HeroUI's elevation shadow in dark mode.) */
 @media (prefers-reduced-motion: reduce) {
-  .dark .button[data-variant="primary"],
+  .dark .button--primary,
   .dark .input:focus-visible,
   .dark .card {
     box-shadow: none;

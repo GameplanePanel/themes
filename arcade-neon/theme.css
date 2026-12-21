@@ -48,6 +48,10 @@ html.light[data-theme][data-theme-preset][data-theme-type] {
   --field-placeholder: #80678b;
   --focus: #a21caf;
   --link: #86198f;
+  --radius: 12px;
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --field-radius: 8px;
 }
 
 /* Cyan focus gives the neon accent a second, arcade-like signal. */

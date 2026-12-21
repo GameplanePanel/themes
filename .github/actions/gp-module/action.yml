@@ -1,0 +1,33 @@
+name: build gp-module
+description: >-
+  Check out GameplanePanel/Gameplane at the pinned commit, build gp-module and
+  export its path as GP_MODULE. This is the only place the commit is pinned:
+  bump it when the theme package rules change there.
+
+inputs:
+  ref:
+    description: GameplanePanel/Gameplane commit to build gp-module from
+    default: 3a8c674bfc67b2d7fc6494dfe3e9baa41c0018a2 # master
+
+runs:
+  using: composite
+  steps:
+    - name: check out Gameplane (gp-module source)
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        repository: GameplanePanel/Gameplane
+        ref: ${{ inputs.ref }}
+        path: .gameplane
+        persist-credentials: false
+
+    - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+      with:
+        go-version-file: .gameplane/gp-module/go.mod
+        cache-dependency-path: .gameplane/gp-module/go.sum
+
+    - name: build gp-module
+      shell: bash
+      run: |
+        cd .gameplane/gp-module
+        GOWORK=off go build -o "$RUNNER_TEMP/gp-module" ./cmd/gp-module
+        echo "GP_MODULE=$RUNNER_TEMP/gp-module" >> "$GITHUB_ENV"

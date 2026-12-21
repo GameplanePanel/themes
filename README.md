@@ -78,7 +78,7 @@ Previews are screenshots of the real dashboard with the theme applied. `hack/cap
 node hack/capture-previews.ts --web <Gameplane>/web my-theme
 ```
 
-Changing a published theme means bumping `version` in its `theme.yaml`: a published version is never overwritten. Add a line to `changelog` in `theme.yaml` to say what changed.
+Changing a published theme means bumping `version` in its `theme.yaml`: a published version is never overwritten. Add a line to `changelog` in `theme.yaml` to say what changed. CI refuses a pull request that changes a theme without bumping it (`./build.sh check-bump --base origin/master` runs the same check).
 
 ## Release
 

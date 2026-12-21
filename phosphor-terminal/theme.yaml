@@ -1,13 +1,15 @@
 # Theme package. Run `gp-module theme validate <dir>` after editing.
 apiVersion: gameplane.local/theme/v1
 name: phosphor-terminal
-version: 1.0.0
+version: 1.0.1
 displayName: Phosphor Terminal
 author: Gameplane
 description: "Green-phosphor CRT: green palette, monospace type, square corners, scanlines and glow."
 tags: [overhaul, light, dark]
 license: AGPL-3.0-only
 homepage: https://github.com/GameplanePanel/themes
+changelog: |
+  1.0.1: main action buttons now glow in dark mode.
 tokens:
   light:
     background: "#eef7ea"

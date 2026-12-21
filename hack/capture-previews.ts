@@ -149,6 +149,15 @@ async function main(): Promise<void> {
     }
   };
   process.on("exit", stopServer);
+  // The server is detached, so a signal to this process does not reach it.
+  process.on("SIGINT", () => {
+    stopServer();
+    process.exit(130);
+  });
+  process.on("SIGTERM", () => {
+    stopServer();
+    process.exit(143);
+  });
 
   let failed = false;
   try {

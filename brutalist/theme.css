@@ -23,7 +23,7 @@
 /* Legacy preset variants redeclare these tokens with an extra attribute
    selector that outranks the plain class selectors above — restate the
    same values so the overlay wins there too (same pattern as the
-   high-contrast-focus example). */
+   High Contrast Focus theme). */
 .light[data-theme-preset="legacy"],
 [data-theme="light"][data-theme-preset="legacy"] {
   --border: #374151 !important;
@@ -139,7 +139,7 @@
 .modal__dialog,
 .alert-dialog__dialog,
 .dropdown__popover,
-.button[data-variant="primary"] {
+.button--primary {
   box-shadow: 4px 4px 0 #000000;
 }
 
@@ -160,7 +160,7 @@
 .dark .dropdown__popover {
   box-shadow: 4px 4px 0 #ffffff;
 }
-.dark .button[data-variant="primary"] {
+.dark .button--primary {
   box-shadow: 4px 4px 0 var(--accent);
 }
 

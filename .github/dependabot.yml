@@ -1,11 +1,12 @@
 # Dependabot version updates for the official themes repository.
 # Only the workflow actions are tracked here: the repository holds theme
-# content, no application code. The Gameplane commit in GAMEPLANE_REF is bumped
-# by hand when the package rules change.
+# content, no application code. The Gameplane commit pinned in
+# .github/actions/gp-module/action.yml is bumped by hand when the package rules
+# change.
 version: 2
 updates:
   - package-ecosystem: "github-actions"
-    directory: "/"
+    directories: ["/", "/.github/actions/gp-module"]
     schedule:
       interval: "weekly"
       day: "monday"

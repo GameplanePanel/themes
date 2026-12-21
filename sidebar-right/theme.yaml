@@ -1,13 +1,15 @@
 # Theme package. Run `gp-module theme validate <dir>` after editing.
 apiVersion: gameplane.local/theme/v1
 name: sidebar-right
-version: 1.0.0
+version: 1.0.1
 displayName: Sidebar Right
 author: Gameplane
 description: "Moves the desktop sidebar to the right edge. No color changes."
 tags: [layout, light, dark]
 license: AGPL-3.0-only
 homepage: https://github.com/GameplanePanel/themes
+changelog: |
+  1.0.1: the layout now applies in every language, not only English
 tokens:
   light:
     background: "#ffffff"

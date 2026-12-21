@@ -7,6 +7,9 @@ name: release
 # version is already published is left alone: change the theme, bump its
 # version in theme.yaml, then tag.
 #
+# gp-module is built from the GameplanePanel/Gameplane commit pinned in
+# .github/actions/gp-module/action.yml.
+#
 # Needs in this repository: the `release-signing` environment with the secrets
 # COSIGN_PRIVATE_KEY and COSIGN_PASSWORD.
 
@@ -21,9 +24,6 @@ permissions:
 concurrency:
   group: release
   cancel-in-progress: false
-
-env:
-  GAMEPLANE_REF: 380e2718d1859e68e2d7b9a476b2f64557764860 # master
 
 jobs:
   themes:
@@ -49,23 +49,7 @@ jobs:
             exit 1
           fi
 
-      - name: check out Gameplane (gp-module source)
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: GameplanePanel/Gameplane
-          ref: ${{ env.GAMEPLANE_REF }}
-          path: .gameplane
-          persist-credentials: false
-
-      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          go-version-file: .gameplane/gp-module/go.mod
-          cache-dependency-path: .gameplane/gp-module/go.sum
-
-      - name: build gp-module
-        run: |
-          cd .gameplane/gp-module
-          GOWORK=off go build -o "$RUNNER_TEMP/gp-module" ./cmd/gp-module
+      - uses: ./.github/actions/gp-module
 
       - name: install oras
         uses: oras-project/setup-oras@7aaaa39a92a58d993bf61fb110ec1fe52ce4b965 # v2.0.5
@@ -91,7 +75,6 @@ jobs:
         env:
           COSIGN_PRIVATE_KEY: ${{ secrets.COSIGN_PRIVATE_KEY }}
           COSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}
-          GP_MODULE: ${{ runner.temp }}/gp-module
           REPOSITORY_OWNER: ${{ github.repository_owner }}
         run: |
           owner_lc="$(echo "$REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')"

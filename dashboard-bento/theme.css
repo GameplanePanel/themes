@@ -1,49 +1,52 @@
 /* Dashboard Bento: official Gameplane theme. */
+
+/* Which page this applies to: the Dashboard has no id, data attribute or
+   test id of its own, so it is recognised by its structure. It is the only
+   page whose content ends with three grids in a row: the headline metrics,
+   then two rows of panels. Nothing here depends on translated text, or on
+   how many notices the page shows above the grids: the heading, the cluster
+   filter and any warning keep their own full width. While the page loads
+   there are no grids, so nothing applies.
+
+   Only the inside of each grid changes. All three share the same twelve
+   columns and the same gap, so their card edges line up. Below 1100px the
+   dashboard keeps its own responsive layout. */
 @media (min-width: 1100px) {
-  /* Anchor this layout to the dashboard root by its page heading. */
-  main > div:has(> div h1) {
-    display: grid !important;
+  main > div:has(> .grid:nth-last-child(3) + .grid + .grid) > .grid {
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-content: start;
-    gap: 1rem 1.25rem !important;
+    gap: 1rem;
   }
 
-  main > div:has(> div h1) > * {
-    min-width: 0;
-    margin-block: 0 !important;
-  }
-
-  /* Title and fleet scope become the full-width masthead. */
-  main > div:has(> div h1) > :nth-child(1),
-  main > div:has(> div h1) > :nth-child(2) {
-    grid-column: 1 / -1;
-  }
-
-  /* The three coverage notices form a single slim row. */
-  main > div:has(> div h1) > :nth-child(3),
-  main > div:has(> div h1) > :nth-child(4),
-  main > div:has(> div h1) > :nth-child(5) {
+  /* Metrics: two wide cards, then three smaller ones below. */
+  main > div:has(> .grid:nth-last-child(3) + .grid + .grid) > .grid:nth-last-child(3) > * {
     grid-column: span 4;
   }
+  main > div:has(> .grid:nth-last-child(3) + .grid + .grid) > .grid:nth-last-child(3) > :nth-child(-n + 2) {
+    grid-column: span 6;
+  }
 
-  /* Keep the five headline metrics together, then give the two lower
-     dashboard regions an asymmetric 7 / 5 split. */
-  main > div:has(> div h1) > :nth-child(6) {
+  /* Panels: 7 / 5 in the first row, 5 / 7 in the second. */
+  main > div:has(> .grid:nth-last-child(3) + .grid + .grid) > .grid:nth-last-child(2) > :first-child,
+  main > div:has(> .grid:nth-last-child(3) + .grid + .grid) > .grid:last-child > :last-child {
+    grid-column: span 7;
+  }
+  main > div:has(> .grid:nth-last-child(3) + .grid + .grid) > .grid:nth-last-child(2) > :last-child,
+  main > div:has(> .grid:nth-last-child(3) + .grid + .grid) > .grid:last-child > :first-child {
+    grid-column: span 5;
+  }
+
+  /* Without access to the audit log the last row holds a single panel. */
+  main > div:has(> .grid:nth-last-child(3) + .grid + .grid) > .grid:last-child > :only-child {
     grid-column: 1 / -1;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-  main > div:has(> div h1) > :nth-child(7) { grid-column: span 7; }
-  main > div:has(> div h1) > :nth-child(8) { grid-column: span 5; }
-}
-
-@media (min-width: 1100px) and (max-width: 1350px) {
-  main > div:has(> div h1) > :nth-child(6) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 1099px) {
-  main > div:has(> div h1) {
-    gap: 1rem !important;
+/* Room for all five metrics on one row: 3 + 3 + 2 + 2 + 2. */
+@media (min-width: 1500px) {
+  main > div:has(> .grid:nth-last-child(3) + .grid + .grid) > .grid:nth-last-child(3) > * {
+    grid-column: span 2;
+  }
+  main > div:has(> .grid:nth-last-child(3) + .grid + .grid) > .grid:nth-last-child(3) > :nth-child(-n + 2) {
+    grid-column: span 3;
   }
 }

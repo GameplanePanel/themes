@@ -1,13 +1,15 @@
 # Theme package. Run `gp-module theme validate <dir>` after editing.
 apiVersion: gameplane.local/theme/v1
 name: brutalist
-version: 1.0.0
+version: 1.0.1
 displayName: Brutalist
 author: Gameplane
 description: "Square corners, 2px borders, hard offset shadows."
 tags: [shape, light, dark]
 license: AGPL-3.0-only
 homepage: https://github.com/GameplanePanel/themes
+changelog: |
+  1.0.1: main action buttons now have the hard offset shadow, like cards and dialogs.
 tokens:
   light:
     background: "#ffffff"

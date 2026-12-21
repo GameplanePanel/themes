@@ -1,13 +1,15 @@
 # Theme package. Run `gp-module theme validate <dir>` after editing.
 apiVersion: gameplane.local/theme/v1
 name: dashboard-bento
-version: 1.0.0
+version: 1.0.1
 displayName: Dashboard Bento
 author: Gameplane
 description: "Asymmetric 12-column layout for metrics and fleet panels."
 tags: [layout, light, dark]
 license: AGPL-3.0-only
 homepage: https://github.com/GameplanePanel/themes
+changelog: |
+  1.0.1: fixed the dashboard layout. Metric and fleet panels no longer collapse into narrow columns, and other pages keep their normal layout.
 tokens:
   light:
     background: "#ffffff"
