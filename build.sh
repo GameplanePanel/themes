@@ -15,6 +15,10 @@
 # A theme is pushed to <registry>/<name>:<version>, the version read from its
 # theme.yaml.
 #
+# --skip-existing never pushes over a published version. With --sign it still
+# signs a published version that has no signature (a push that succeeded and
+# whose signing then failed), so a rerun repairs it.
+#
 # Required: gp-module in PATH (or GP_MODULE=/path/to/gp-module), built from
 #   GameplanePanel/Gameplane (go build ./gp-module/cmd/gp-module).
 # For push: oras >= 1.2.0 (https://oras.land/docs/installation)
@@ -41,7 +45,8 @@ Flags:
   --registry <ref>   Registry prefix, e.g. ghcr.io/gameplanepanel/gameplane-themes   [push, required]
   --plain-http       Use plain HTTP (for local registries)                           [push]
   --skip-existing    Leave a theme alone when <registry>/<name>:<version> is already
-                     published, so a release only pushes new versions                [push]
+                     published, so a release only pushes new versions; with --sign,
+                     a published version without a signature is still signed         [push]
   --sign             cosign-sign each pushed theme by its manifest digest            [push]
   --tlog-upload      With --sign, also record the signature in the public Rekor
                      transparency log (for official releases)                        [push]
@@ -74,7 +79,9 @@ while [[ $# -gt 0 ]]; do
       REGISTRY="${2%/}"; shift 2 ;;
     --name)
       [[ $# -ge 2 ]] || { echo "--name needs a value" >&2; exit 2; }
-      TARGET="${2%/}"; shift 2 ;;
+      TARGET="${2%/}"
+      [[ -n "$TARGET" ]] || { echo "--name needs a value" >&2; exit 2; }
+      shift 2 ;;
     --plain-http)  PLAIN_HTTP=1;  shift ;;
     --skip-existing) SKIP_EXISTING=1; shift ;;
     --sign)        SIGN=1;        shift ;;
@@ -125,6 +132,34 @@ validate_one() {
   "$GP_MODULE" theme validate "$dir"
 }
 
+# sign_digest: cosign-sign $REGISTRY/<name>@<digest>. Rekor can be briefly
+# unavailable, so a failed attempt is retried.
+sign_digest() {
+  local name="$1" digest="$2"
+  local target="$REGISTRY/$name@$digest"
+  echo ">> signing $target"
+  local sargs=( sign --key env://COSIGN_PRIVATE_KEY --yes
+                --new-bundle-format=false --use-signing-config=false )
+  if (( TLOG_UPLOAD )); then
+    echo ">> (recording signature in the public Rekor transparency log)"
+  else
+    sargs+=( --tlog-upload=false )
+  fi
+  (( PLAIN_HTTP )) && sargs+=( --allow-http-registry )
+  local attempt
+  for attempt in 1 2 3; do
+    if cosign "${sargs[@]}" "$target"; then
+      return 0
+    fi
+    if (( attempt < 3 )); then
+      echo ">> cosign sign attempt $attempt for $target failed; retrying" >&2
+      sleep $((attempt * 10))
+    fi
+  done
+  echo "$name: cosign sign failed 3 times for $target" >&2
+  return 1
+}
+
 push_one() {
   local name="$1"
   local dir="$THEMES_DIR/$name"
@@ -139,7 +174,18 @@ push_one() {
     # A published version is never overwritten: change the theme, bump its version.
     local eargs=( resolve )
     (( PLAIN_HTTP )) && eargs+=( --plain-http )
-    if oras "${eargs[@]}" "$ref" >/dev/null 2>&1; then
+    local published
+    # A failed lookup is treated as unpublished on purpose: the push then decides.
+    if published="$(oras "${eargs[@]}" "$ref" 2>/dev/null)"; then
+      if (( SIGN )); then
+        [[ "$published" =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "$name: could not resolve the published manifest digest of $ref" >&2; return 1; }
+        # cosign's classic signature is stored under the tag sha256-<hex>.sig.
+        if ! oras "${eargs[@]}" "$REGISTRY/$name:sha256-${published#sha256:}.sig" >/dev/null 2>&1; then
+          echo ">> $ref is published but not signed, signing it"
+          sign_digest "$name" "$published"
+          return
+        fi
+      fi
       echo ">> $ref is already published, skipping"
       return 0
     fi
@@ -157,16 +203,7 @@ push_one() {
     local digest
     digest="$(oras "${rargs[@]}" "$ref")"
     [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "$name: could not resolve the pushed manifest digest of $ref" >&2; return 1; }
-    echo ">> signing $REGISTRY/$name@$digest"
-    local sargs=( sign --key env://COSIGN_PRIVATE_KEY --yes
-                  --new-bundle-format=false --use-signing-config=false )
-    if (( TLOG_UPLOAD )); then
-      echo ">> (recording signature in the public Rekor transparency log)"
-    else
-      sargs+=( --tlog-upload=false )
-    fi
-    (( PLAIN_HTTP )) && sargs+=( --allow-http-registry )
-    cosign "${sargs[@]}" "$REGISTRY/$name@$digest"
+    sign_digest "$name" "$digest"
   fi
 }
 
