@@ -7,7 +7,7 @@ main {
 }
 
 main .card,
-[data-testid="app-shell-sidebar"] > aside[aria-label="Sidebar"],
+[data-testid="app-shell-sidebar"] > aside,
 header {
   background-color: color-mix(in srgb, var(--surface) 78%, transparent) !important;
   -webkit-backdrop-filter: blur(18px) saturate(135%);

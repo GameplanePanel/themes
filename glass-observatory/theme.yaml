@@ -1,13 +1,15 @@
 # Theme package. Run `gp-module theme validate <dir>` after editing.
 apiVersion: gameplane.local/theme/v1
 name: glass-observatory
-version: 1.0.0
+version: 1.0.1
 displayName: Glass Observatory
 author: Gameplane
 description: "Translucent panels, blur, and atmospheric light."
 tags: [treatment, light, dark]
 license: AGPL-3.0-only
 homepage: https://github.com/GameplanePanel/themes
+changelog: |
+  1.0.1: the translucent sidebar now applies in every language, not only English
 tokens:
   light:
     background: "#ffffff"
