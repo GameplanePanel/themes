@@ -5,7 +5,7 @@ This repository holds the official themes of the [GameplanePanel/Gameplane](http
 ## How it fits into Gameplane
 
 - **Package rules live in Gameplane:** `specs/043-theme-marketplace/contracts/theme-package.md`, enforced by the `themepkg` module and the `gp-module theme` commands. Nothing here re-implements them.
-- **CI** is `.github/workflows/validate.yaml`: it builds `gp-module` from the pinned Gameplane commit and runs `./build.sh validate`. Bump the pin in `.github/actions/gp-module/action.yml` (the single place, shared with the release) when the package rules change.
+- **CI** is `.github/workflows/validate.yaml`: it builds `gp-module` from the pinned Gameplane commit and runs `./build.sh validate`; on pull requests it also runs `./build.sh check-bump`, which fails when a changed theme keeps its version. Bump the pin in `.github/actions/gp-module/action.yml` (the single place, shared with the release) when the package rules change.
 - **Release** is `.github/workflows/release.yaml`: a `v*` tag pushes every unpublished theme version to `ghcr.io/gameplanepanel/gameplane-themes/<name>:<version>` and signs it with the project cosign key (the module key pair). Sessions cannot push tags: the maintainer tags.
 - **The list of official themes ships in the Gameplane chart** (`themes.officialSource.themes`). A new theme needs a Gameplane PR that adds its name there, with a `changelog/unreleased/` entry.
 

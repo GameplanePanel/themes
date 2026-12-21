@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# build.sh — validate, push and sign Gameplane theme packages.
+# build.sh — validate, push and sign Gameplane theme packages, and check that
+# changed themes bump their version.
 #
 # Each theme lives in <name>/{theme.yaml, theme.css, previews/}. This script
 # wraps `gp-module theme validate` and `gp-module theme package --push`, so a
@@ -8,6 +9,7 @@
 # Usage:
 #   ./build.sh validate                      # every theme
 #   ./build.sh validate --name nord
+#   ./build.sh check-bump --base origin/master
 #   ./build.sh push --registry ghcr.io/gameplanepanel/gameplane-themes
 #   ./build.sh push --registry localhost:5001/themes --name nord --plain-http
 #   ./build.sh push --registry $REG --sign --tlog-upload --skip-existing   # official release
@@ -19,8 +21,13 @@
 # signs a published version that has no signature (a push that succeeded and
 # whose signing then failed), so a rerun repairs it.
 #
-# Required: gp-module in PATH (or GP_MODULE=/path/to/gp-module), built from
-#   GameplanePanel/Gameplane (go build ./gp-module/cmd/gp-module).
+# check-bump fails when a theme folder differs from <git ref> and its version
+# is still the one at that ref: a published version is never overwritten, so
+# such a change would never ship. It needs only git.
+#
+# Required for validate and push: gp-module in PATH (or
+#   GP_MODULE=/path/to/gp-module), built from GameplanePanel/Gameplane
+#   (go build ./gp-module/cmd/gp-module).
 # For push: oras >= 1.2.0 (https://oras.land/docs/installation)
 # For --sign: cosign >= 2.0 (https://docs.sigstore.dev/cosign/installation)
 #   Signing stays on cosign's classic signature format
@@ -34,14 +41,15 @@ GP_MODULE="${GP_MODULE:-gp-module}"
 
 usage() {
   cat <<USAGE
-Usage: $0 <validate|push> [flags]
+Usage: $0 <validate|push|check-bump> [flags]
 
 Commands:
   validate           Run every theme package rule; no registry needed
   push               Validate, then push each theme to <registry>/<name>:<version>
+  check-bump         Fail when a changed theme keeps its version; needs only git
 
 Flags:
-  --name <name>      Only this theme (default: every folder with a theme.yaml)
+  --name <name>      Only this theme (default: every folder with a theme.yaml)    [validate, push]
   --registry <ref>   Registry prefix, e.g. ghcr.io/gameplanepanel/gameplane-themes   [push, required]
   --plain-http       Use plain HTTP (for local registries)                           [push]
   --skip-existing    Leave a theme alone when <registry>/<name>:<version> is already
@@ -50,6 +58,7 @@ Flags:
   --sign             cosign-sign each pushed theme by its manifest digest            [push]
   --tlog-upload      With --sign, also record the signature in the public Rekor
                      transparency log (for official releases)                        [push]
+  --base <git ref>   Compare the working tree with this ref              [check-bump, required]
 
 With --sign, set COSIGN_PRIVATE_KEY to the PEM private key (and COSIGN_PASSWORD
 if it is encrypted). Without --tlog-upload the signature is offline, which the
@@ -60,7 +69,7 @@ USAGE
 cmd="${1:-}"
 shift || true
 case "$cmd" in
-  validate|push) ;;
+  validate|push|check-bump) ;;
   ""|-h|--help) usage; exit 0 ;;
   *) echo "unknown command: $cmd" >&2; usage; exit 2 ;;
 esac
@@ -71,6 +80,7 @@ PLAIN_HTTP=0
 SKIP_EXISTING=0
 SIGN=0
 TLOG_UPLOAD=0
+BASE=""
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -82,6 +92,9 @@ while [[ $# -gt 0 ]]; do
       TARGET="${2%/}"
       [[ -n "$TARGET" ]] || { echo "--name needs a value" >&2; exit 2; }
       shift 2 ;;
+    --base)
+      [[ $# -ge 2 && -n "$2" ]] || { echo "--base needs a value" >&2; exit 2; }
+      BASE="$2"; shift 2 ;;
     --plain-http)  PLAIN_HTTP=1;  shift ;;
     --skip-existing) SKIP_EXISTING=1; shift ;;
     --sign)        SIGN=1;        shift ;;
@@ -91,7 +104,15 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-command -v "$GP_MODULE" >/dev/null || { echo "gp-module not in PATH (set GP_MODULE to its path)" >&2; exit 2; }
+if [[ "$cmd" == "check-bump" ]]; then
+  [[ -n "$BASE" ]] || { echo "--base required" >&2; exit 2; }
+  if [[ -n "$TARGET$REGISTRY" ]] || (( PLAIN_HTTP || SKIP_EXISTING || SIGN || TLOG_UPLOAD )); then
+    echo "check-bump takes only --base" >&2; exit 2
+  fi
+else
+  [[ -z "$BASE" ]] || { echo "--base is only for check-bump" >&2; exit 2; }
+  command -v "$GP_MODULE" >/dev/null || { echo "gp-module not in PATH (set GP_MODULE to its path)" >&2; exit 2; }
+fi
 
 if [[ "$cmd" == "push" ]]; then
   [[ -n "$REGISTRY" ]] || { echo "--registry required" >&2; exit 2; }
@@ -102,7 +123,7 @@ if [[ "$cmd" == "push" ]]; then
   elif (( TLOG_UPLOAD )); then
     echo "--tlog-upload has no effect without --sign" >&2; exit 2
   fi
-else
+elif [[ "$cmd" == "validate" ]]; then
   if [[ -n "$REGISTRY" ]] || (( PLAIN_HTTP || SKIP_EXISTING || SIGN || TLOG_UPLOAD )); then
     echo "validate takes only --name" >&2; exit 2
   fi
@@ -206,6 +227,39 @@ push_one() {
     sign_digest "$name" "$digest"
   fi
 }
+
+check_bump() {
+  # An unknown ref must not pass as "every theme is new".
+  git -C "$THEMES_DIR" rev-parse --verify --quiet "$BASE^{commit}" >/dev/null || {
+    echo "unknown git ref: $BASE" >&2
+    return 2
+  }
+  local d name version base_version
+  local changed=0 offenders=0
+  for d in "$THEMES_DIR"/*/; do
+    name="$(basename "$d")"
+    [[ -f "$d/theme.yaml" ]] || continue
+    if git -C "$THEMES_DIR" diff --quiet "$BASE" -- "$name/"; then
+      continue
+    fi
+    changed=$((changed + 1))
+    # A theme that does not exist at the base is new.
+    git -C "$THEMES_DIR" cat-file -e "$BASE:$name/theme.yaml" 2>/dev/null || continue
+    version="$(ymv "$d/theme.yaml" version)"
+    base_version="$(ymv <(git -C "$THEMES_DIR" show "$BASE:$name/theme.yaml") version)"
+    if [[ "$version" == "$base_version" ]]; then
+      echo "$name: changed without a version bump (still $version); bump version in theme.yaml and add a changelog line" >&2
+      offenders=$((offenders + 1))
+    fi
+  done
+  (( offenders == 0 )) || return 1
+  echo "$changed changed themes, all bumped"
+}
+
+if [[ "$cmd" == "check-bump" ]]; then
+  check_bump
+  exit
+fi
 
 run_one() {
   if [[ "$cmd" == "push" ]]; then push_one "$1"; else validate_one "$1"; fi
