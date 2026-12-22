@@ -1,50 +1,6 @@
 /* Ocean Deep: official Gameplane theme. */
 /* ---------------------------------------------------------------- */
-/* 1. Abyssal palette — dark mode (the primary look)                */
-/* ---------------------------------------------------------------- */
-/* Dark-first: this is the mode the palette is designed around. */
-
-.dark {
-  --background: #0a1628 !important; /* abyssal navy */
-  --foreground: #dbeafe !important; /* blue-100, ~14.9:1 on background */
-  --surface: #0f1e33 !important; /* raised cards */
-  --surface-secondary: #14273f !important; /* wells, sidebars */
-  --surface-tertiary: #1a3350 !important; /* hover / pressed highlight */
-  --overlay: #0f1e33 !important; /* dialogs sit one depth up */
-  --accent: #22d3ee !important; /* bioluminescent cyan */
-  --accent-foreground: #06283f !important; /* very dark navy, ~8.4:1 on accent */
-  --accent-soft: #0d3542 !important;
-  --accent-soft-foreground: #67e8f9 !important; /* cyan-300, ~9:1 on accent-soft */
-  --default: #14273f !important;
-  --default-foreground: #dbeafe !important;
-  --default-soft: #112a44 !important;
-  --default-soft-foreground: #bfdbfe !important; /* blue-200 */
-  --muted: #7b9cc4 !important; /* ~6.4:1 on background */
-  --border: #1e3a5f !important; /* deep-water line */
-  --separator: #17293f !important;
-  --field-background: #0d1c30 !important;
-  --field-border: #1e3a5f !important;
-  --field-foreground: #e0f2fe !important;
-  --field-placeholder: #6d8cb2 !important; /* ~4.9:1 on field-background */
-  --segment: #0f1e33 !important;
-  --segment-foreground: #dbeafe !important;
-  --focus: #22d3ee !important;
-  --link: #38bdf8 !important; /* sky-400, ~8.5:1 on background */
-  --chart-stat: #818cf8 !important; /* indigo-400, instrument glow */
-  --sleep: #818cf8 !important;
-  --success: #34d399 !important; /* emerald-400, ~9.4:1 on background */
-  --success-soft: #0c3328 !important;
-  --success-soft-foreground: #6ee7b7 !important;
-  --warning: #fbbf24 !important; /* amber-400, ~10.8:1 on background */
-  --warning-soft: #3a2c07 !important;
-  --warning-soft-foreground: #fcd34d !important;
-  --danger: #f87171 !important; /* red-400, ~6.6:1 on background */
-  --danger-soft: #3a1d20 !important;
-  --danger-soft-foreground: #fca5a5 !important;
-}
-
-/* ---------------------------------------------------------------- */
-/* 2. Sea-foam palette — light mode                                 */
+/* 1. Sea-foam palette — light mode                                 */
 /* ---------------------------------------------------------------- */
 /* The same sea, seen from the surface: bright, low-contrast fills
    with darkened text and status hues so everything stays AA. */
@@ -87,6 +43,52 @@
   --danger: #dc2626 !important; /* red-600, ~4.6:1 */
   --danger-soft: #fee2e2 !important;
   --danger-soft-foreground: #b91c1c !important;
+}
+
+/* ---------------------------------------------------------------- */
+/* 2. Abyssal palette — dark mode (the primary look)                */
+/* ---------------------------------------------------------------- */
+/* Dark-first: this is the mode the palette is designed around. */
+/* Keep this block after the light one: `:root` also matches in dark mode
+   with the same specificity, so the later block wins. */
+
+.dark {
+  --background: #0a1628 !important; /* abyssal navy */
+  --foreground: #dbeafe !important; /* blue-100, ~14.9:1 on background */
+  --surface: #0f1e33 !important; /* raised cards */
+  --surface-secondary: #14273f !important; /* wells, sidebars */
+  --surface-tertiary: #1a3350 !important; /* hover / pressed highlight */
+  --overlay: #0f1e33 !important; /* dialogs sit one depth up */
+  --accent: #22d3ee !important; /* bioluminescent cyan */
+  --accent-foreground: #06283f !important; /* very dark navy, ~8.4:1 on accent */
+  --accent-soft: #0d3542 !important;
+  --accent-soft-foreground: #67e8f9 !important; /* cyan-300, ~9:1 on accent-soft */
+  --default: #14273f !important;
+  --default-foreground: #dbeafe !important;
+  --default-soft: #112a44 !important;
+  --default-soft-foreground: #bfdbfe !important; /* blue-200 */
+  --muted: #7b9cc4 !important; /* ~6.4:1 on background */
+  --border: #1e3a5f !important; /* deep-water line */
+  --separator: #17293f !important;
+  --field-background: #0d1c30 !important;
+  --field-border: #1e3a5f !important;
+  --field-foreground: #e0f2fe !important;
+  --field-placeholder: #6d8cb2 !important; /* ~4.9:1 on field-background */
+  --segment: #0f1e33 !important;
+  --segment-foreground: #dbeafe !important;
+  --focus: #22d3ee !important;
+  --link: #38bdf8 !important; /* sky-400, ~8.5:1 on background */
+  --chart-stat: #818cf8 !important; /* indigo-400, instrument glow */
+  --sleep: #818cf8 !important;
+  --success: #34d399 !important; /* emerald-400, ~9.4:1 on background */
+  --success-soft: #0c3328 !important;
+  --success-soft-foreground: #6ee7b7 !important;
+  --warning: #fbbf24 !important; /* amber-400, ~10.8:1 on background */
+  --warning-soft: #3a2c07 !important;
+  --warning-soft-foreground: #fcd34d !important;
+  --danger: #f87171 !important; /* red-400, ~6.6:1 on background */
+  --danger-soft: #3a1d20 !important;
+  --danger-soft-foreground: #fca5a5 !important;
 }
 
 /* ---------------------------------------------------------------- */

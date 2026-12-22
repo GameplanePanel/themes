@@ -1,13 +1,15 @@
 # Theme package. Run `gp-module theme validate <dir>` after editing.
 apiVersion: gameplane.local/theme/v1
 name: dracula
-version: 1.0.0
+version: 1.0.1
 displayName: Dracula
 author: Gameplane
 description: "Dracula in dark mode and a lightened paper variant in light mode."
 tags: [palette, light, dark]
 license: AGPL-3.0-only
 homepage: https://github.com/GameplanePanel/themes
+changelog: |
+  1.0.1: dark mode shows the dark palette; it showed the light one before.
 tokens:
   light:
     background: "#f8f8f2"
@@ -25,17 +27,17 @@ tokens:
     focus: "#7b5fc7"
     link: "#0a6a83"
   dark:
-    background: "#f8f8f2"
-    foreground: "#282a36"
-    surface: "#e6e6e6"
-    surface-secondary: "#dcdcdc"
-    surface-tertiary: "#d2d2d2"
-    overlay: "#e6e6e6"
-    accent: "#7b5fc7"
-    accent-foreground: "#ffffff"
-    accent-soft: "#efecf8"
-    accent-soft-foreground: "#5a3fa8"
-    muted: "#4a5480"
-    border: "#bebfc5"
-    focus: "#7b5fc7"
-    link: "#0a6a83"
+    background: "#282a36"
+    foreground: "#f8f8f2"
+    surface: "#1e1f29"
+    surface-secondary: "#191a23"
+    surface-tertiary: "#14151d"
+    overlay: "#44475a"
+    accent: "#bd93f9"
+    accent-foreground: "#282a36"
+    accent-soft: "#403b55"
+    accent-soft-foreground: "#ccb9f9"
+    muted: "#8a93c6"
+    border: "#373a4a"
+    focus: "#bd93f9"
+    link: "#8be9fd"
