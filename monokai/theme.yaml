@@ -1,0 +1,41 @@
+# Theme package. Run `gp-module theme validate <dir>` after editing.
+apiVersion: gameplane.local/theme/v1
+name: monokai
+version: 1.0.0
+displayName: Monokai
+author: Gameplane
+description: "Monokai in dark mode and a warm paper light variant with the same neon accents."
+tags: [palette, light, dark]
+license: AGPL-3.0-only
+homepage: https://github.com/GameplanePanel/themes
+tokens:
+  light:
+    background: "#f7f3ea"
+    foreground: "#272822"
+    surface: "#fffdf8"
+    surface-secondary: "#ebe6da"
+    surface-tertiary: "#e0dacb"
+    overlay: "#fffdf8"
+    accent: "#a626a4"
+    accent-foreground: "#ffffff"
+    accent-soft: "#f0dff0"
+    accent-soft-foreground: "#7a1c78"
+    muted: "#5f6257"
+    border: "#d5cfc0"
+    focus: "#a626a4"
+    link: "#1f6f78"
+  dark:
+    background: "#272822"
+    foreground: "#f8f8f2"
+    surface: "#31332c"
+    surface-secondary: "#23241f"
+    surface-tertiary: "#3a3c34"
+    overlay: "#3a3c34"
+    accent: "#f92672"
+    accent-foreground: "#181914"
+    accent-soft: "#4a2336"
+    accent-soft-foreground: "#ff9bc0"
+    muted: "#a6a69a"
+    border: "#4a4c42"
+    focus: "#f92672"
+    link: "#66d9ef"

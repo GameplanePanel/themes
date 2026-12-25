@@ -30,26 +30,33 @@ The package rules live in Gameplane: [`contracts/theme-package.md`](https://gith
 | [Dracula](dracula/) | Dracula in dark mode and a lightened paper variant in light mode. |
 | [Elegant Serif](elegant-serif/) | Serif body text, no color changes. |
 | [Ember Forge](ember-forge/) | Charcoal, kiln orange, and squared corners. |
+| [Everforest](everforest/) | Warm forest greens and soft paper tones in both modes. |
 | [Flat Workbench](flat-workbench/) | Removes card boxes and organizes content with dividers. |
+| [Flight Deck](flight-deck/) | Original instrument-panel redesign: teal signal light, amber focus, angular panels, and dense readouts. |
 | [Forest Camp](forest-camp/) | Pine, fern, and natural warmth. |
 | [Glass Observatory](glass-observatory/) | Translucent panels, blur, and atmospheric light. |
 | [Gruvbox](gruvbox/) | Gruvbox warm retro colors in both modes. |
 | [High Contrast Focus](high-contrast-focus/) | Stronger borders and muted text, a global focus ring, and underlined content links. |
+| [Kanagawa](kanagawa/) | Kanagawa Wave in dark mode and Lotus in light mode, inspired by Hokusai. |
 | [Kinetic Hover](kinetic-hover/) | Responsive hover and press feedback with reduced-motion support. |
 | [Large Type](large-type/) | Scales the whole interface up through the root font size. No color changes. |
 | [Lavender Dream](lavender-dream/) | Lilac surfaces, violet controls, and generous corners. |
+| [Monokai](monokai/) | Monokai in dark mode and a warm paper light variant with the same neon accents. |
 | [No Motion](no-motion/) | Turns off nearly all transitions and animations across the app. |
 | [Nord](nord/) | Nord: Snow Storm in light mode and Polar Night in dark mode. |
 | [Ocean Deep](ocean-deep/) | Dark-first abyssal navy with a cyan accent. |
 | [Paper Map](paper-map/) | Parchment surfaces, ink, and compact corners. |
 | [Pastel Sakura](pastel-sakura/) | Light-first soft cherry-blossom pastel. |
 | [Phosphor Terminal](phosphor-terminal/) | Green-phosphor CRT: green palette, monospace type, square corners, scanlines and glow. |
+| [Rose Pine](rose-pine/) | Rosé Pine Dawn in light mode and Rosé Pine Main in dark mode. |
 | [Rounded Playful](rounded-playful/) | Maximum roundness: pill buttons and 20px cards. No color changes. |
 | [Sepia Paper](sepia-paper/) | Warm e-reader paper tones. |
 | [Sidebar Right](sidebar-right/) | Moves the desktop sidebar to the right edge. No color changes. |
 | [Soft 3D Controls](soft-3d-controls/) | Raised cards, inset fields, and tactile button presses. |
 | [Solarized](solarized/) | The Solarized palette in both modes. |
+| [Synthwave](synthwave/) | Neon magenta, electric cyan, and deep violet for a retro-futuristic dashboard. |
 | [Terminal Green](terminal-green/) | Phosphor green, monospace, and compact corners. |
+| [Tokyo Night](tokyo-night/) | Tokyo Night in dark mode and Tokyo Night Day in light mode, with soft blue accents. |
 | [Top Nav Blue](top-nav-blue/) | Moves the desktop sidebar into a horizontal bar above the header, with a blue accent. |
 
 Every theme ships light and dark tokens. The themes that only change layout, shape, type or motion keep the Modern Pink colors.
@@ -94,4 +101,4 @@ To push to your own registry:
 
 ## License
 
-The themes are licensed under AGPL-3.0-only, like Gameplane. Catppuccin, Dracula, Gruvbox, Nord and Solarized follow the color palettes of those projects.
+The themes are licensed under AGPL-3.0-only, like Gameplane. Catppuccin, Dracula, Everforest, Gruvbox, Kanagawa, Monokai, Nord, Rosé Pine, Solarized and Tokyo Night follow the color palettes of those projects.

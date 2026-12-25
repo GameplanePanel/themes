@@ -1,0 +1,41 @@
+# Theme package. Run `gp-module theme validate <dir>` after editing.
+apiVersion: gameplane.local/theme/v1
+name: tokyo-night
+version: 1.0.0
+displayName: Tokyo Night
+author: Gameplane
+description: "Tokyo Night in dark mode and Tokyo Night Day in light mode, with soft blue accents."
+tags: [palette, light, dark]
+license: AGPL-3.0-only
+homepage: https://github.com/GameplanePanel/themes
+tokens:
+  light:
+    background: "#e6e7ed"
+    foreground: "#1a1b26"
+    surface: "#f2f3f7"
+    surface-secondary: "#dcdfe8"
+    surface-tertiary: "#cfd3df"
+    overlay: "#f7f8fb"
+    accent: "#3760bf"
+    accent-foreground: "#ffffff"
+    accent-soft: "#d3e0fb"
+    accent-soft-foreground: "#1f3f8f"
+    muted: "#4c5370"
+    border: "#b8bed2"
+    focus: "#3760bf"
+    link: "#2e5fb8"
+  dark:
+    background: "#1a1b26"
+    foreground: "#c0caf5"
+    surface: "#24283b"
+    surface-secondary: "#1f2335"
+    surface-tertiary: "#292e42"
+    overlay: "#2f3549"
+    accent: "#7aa2f7"
+    accent-foreground: "#1a1b26"
+    accent-soft: "#2b3b68"
+    accent-soft-foreground: "#a9c4ff"
+    muted: "#9aa5ce"
+    border: "#3b4261"
+    focus: "#7aa2f7"
+    link: "#7dcfff"

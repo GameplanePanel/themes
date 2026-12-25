@@ -1,0 +1,41 @@
+# Theme package. Run `gp-module theme validate <dir>` after editing.
+apiVersion: gameplane.local/theme/v1
+name: kanagawa
+version: 1.0.0
+displayName: Kanagawa
+author: Gameplane
+description: "Kanagawa Wave in dark mode and Lotus in light mode, inspired by Hokusai."
+tags: [palette, light, dark]
+license: AGPL-3.0-only
+homepage: https://github.com/GameplanePanel/themes
+tokens:
+  light:
+    background: "#f2ecbc"
+    foreground: "#3b3a4a"
+    surface: "#f8f3d6"
+    surface-secondary: "#e7e0b8"
+    surface-tertiary: "#dcd3a8"
+    overlay: "#fbf7e0"
+    accent: "#624c83"
+    accent-foreground: "#ffffff"
+    accent-soft: "#e2d8ea"
+    accent-soft-foreground: "#4a3966"
+    muted: "#5f5d6e"
+    border: "#cdc49a"
+    focus: "#624c83"
+    link: "#2b6f8a"
+  dark:
+    background: "#1f1f28"
+    foreground: "#dcd7ba"
+    surface: "#2a2a37"
+    surface-secondary: "#252532"
+    surface-tertiary: "#32323f"
+    overlay: "#2a2a37"
+    accent: "#7e9cd8"
+    accent-foreground: "#16161d"
+    accent-soft: "#2c3a52"
+    accent-soft-foreground: "#a8c2ee"
+    muted: "#9a9bab"
+    border: "#3f3f4e"
+    focus: "#7e9cd8"
+    link: "#7fb4ca"
