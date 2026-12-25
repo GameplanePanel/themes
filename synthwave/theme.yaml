@@ -1,0 +1,41 @@
+# Theme package. Run `gp-module theme validate <dir>` after editing.
+apiVersion: gameplane.local/theme/v1
+name: synthwave
+version: 1.0.0
+displayName: Synthwave
+author: Gameplane
+description: "Neon magenta, electric cyan, and deep violet for a retro-futuristic dashboard."
+tags: [palette, neon, light, dark]
+license: AGPL-3.0-only
+homepage: https://github.com/GameplanePanel/themes
+tokens:
+  light:
+    background: "#fdf0f7"
+    foreground: "#2b1640"
+    surface: "#fff7fc"
+    surface-secondary: "#f6e0ef"
+    surface-tertiary: "#efd1e6"
+    overlay: "#fff7fc"
+    accent: "#b0197a"
+    accent-foreground: "#ffffff"
+    accent-soft: "#f8d5ea"
+    accent-soft-foreground: "#7d1057"
+    muted: "#6b4a68"
+    border: "#e5bcd8"
+    focus: "#b0197a"
+    link: "#0b6e99"
+  dark:
+    background: "#140a24"
+    foreground: "#f6e6ff"
+    surface: "#1e1035"
+    surface-secondary: "#180c2b"
+    surface-tertiary: "#281645"
+    overlay: "#2a1748"
+    accent: "#ff4fd8"
+    accent-foreground: "#1a0824"
+    accent-soft: "#3f1a4d"
+    accent-soft-foreground: "#ff9bea"
+    muted: "#b79ccf"
+    border: "#4a2a6e"
+    focus: "#3ef2ff"
+    link: "#4ef2ff"

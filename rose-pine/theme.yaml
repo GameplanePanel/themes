@@ -1,0 +1,41 @@
+# Theme package. Run `gp-module theme validate <dir>` after editing.
+apiVersion: gameplane.local/theme/v1
+name: rose-pine
+version: 1.0.0
+displayName: Rose Pine
+author: Gameplane
+description: "Rosé Pine Dawn in light mode and Rosé Pine Main in dark mode."
+tags: [palette, light, dark]
+license: AGPL-3.0-only
+homepage: https://github.com/GameplanePanel/themes
+tokens:
+  light:
+    background: "#faf4ed"
+    foreground: "#575279"
+    surface: "#fffaf3"
+    surface-secondary: "#f2e9e1"
+    surface-tertiary: "#e9dfd6"
+    overlay: "#fffaf3"
+    accent: "#6d5a8a"
+    accent-foreground: "#ffffff"
+    accent-soft: "#f0e3f2"
+    accent-soft-foreground: "#5a3f7a"
+    muted: "#6e6a86"
+    border: "#dfdad9"
+    focus: "#6d5a8a"
+    link: "#286983"
+  dark:
+    background: "#191724"
+    foreground: "#e0def4"
+    surface: "#1f1d2e"
+    surface-secondary: "#26233a"
+    surface-tertiary: "#2a273f"
+    overlay: "#26233a"
+    accent: "#c4a7e7"
+    accent-foreground: "#191724"
+    accent-soft: "#3a2f52"
+    accent-soft-foreground: "#d8c5f0"
+    muted: "#908caa"
+    border: "#403d52"
+    focus: "#c4a7e7"
+    link: "#9ccfd8"

@@ -1,0 +1,41 @@
+# Theme package. Run `gp-module theme validate <dir>` after editing.
+apiVersion: gameplane.local/theme/v1
+name: everforest
+version: 1.0.0
+displayName: Everforest
+author: Gameplane
+description: "Warm forest greens and soft paper tones in both modes."
+tags: [palette, light, dark]
+license: AGPL-3.0-only
+homepage: https://github.com/GameplanePanel/themes
+tokens:
+  light:
+    background: "#f4f0d9"
+    foreground: "#3d484d"
+    surface: "#fffbef"
+    surface-secondary: "#eae4cc"
+    surface-tertiary: "#e0d8bd"
+    overlay: "#fffdf4"
+    accent: "#4f7a2a"
+    accent-foreground: "#ffffff"
+    accent-soft: "#dbe5c2"
+    accent-soft-foreground: "#3d5c1e"
+    muted: "#5c6a72"
+    border: "#d5cfb5"
+    focus: "#4f7a2a"
+    link: "#357366"
+  dark:
+    background: "#2d353b"
+    foreground: "#d3c6aa"
+    surface: "#343f44"
+    surface-secondary: "#3d484d"
+    surface-tertiary: "#475258"
+    overlay: "#3d484d"
+    accent: "#a7c080"
+    accent-foreground: "#232a2e"
+    accent-soft: "#3d4f3a"
+    accent-soft-foreground: "#c5dd9c"
+    muted: "#a3afa6"
+    border: "#4f5b58"
+    focus: "#a7c080"
+    link: "#83c092"

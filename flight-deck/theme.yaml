@@ -1,0 +1,41 @@
+# Theme package. Run `gp-module theme validate <dir>` after editing.
+apiVersion: gameplane.local/theme/v1
+name: flight-deck
+version: 1.0.0
+displayName: Flight Deck
+author: Gameplane
+description: "Original instrument-panel redesign: teal signal light, amber focus, angular panels, and dense readouts."
+tags: [redesign, cockpit, light, dark]
+license: AGPL-3.0-only
+homepage: https://github.com/GameplanePanel/themes
+tokens:
+  light:
+    background: "#eef3f2"
+    foreground: "#102022"
+    surface: "#f8fbfa"
+    surface-secondary: "#e1eae8"
+    surface-tertiary: "#d5e1de"
+    overlay: "#ffffff"
+    accent: "#0b6f63"
+    accent-foreground: "#ffffff"
+    accent-soft: "#cdece6"
+    accent-soft-foreground: "#085048"
+    muted: "#4a6262"
+    border: "#b6c9c6"
+    focus: "#b45309"
+    link: "#0b6a8f"
+  dark:
+    background: "#0b1014"
+    foreground: "#dbe7e6"
+    surface: "#111a1f"
+    surface-secondary: "#0e161a"
+    surface-tertiary: "#17242b"
+    overlay: "#162229"
+    accent: "#35d0ba"
+    accent-foreground: "#04120f"
+    accent-soft: "#123a38"
+    accent-soft-foreground: "#8ff0e2"
+    muted: "#94aaa8"
+    border: "#263a40"
+    focus: "#ffb454"
+    link: "#6fd6ff"

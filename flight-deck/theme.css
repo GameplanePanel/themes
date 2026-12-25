@@ -1,0 +1,355 @@
+/* Flight Deck: official Gameplane theme. */
+/* Original cockpit redesign: angular instrument panels, signal teal,
+   amber focus, gridded airspace, and compact uppercase readouts. */
+
+/* ---------------------------------------------------------------- */
+/* 1. Flight Deck Dark — night instrument panel                      */
+/* ---------------------------------------------------------------- */
+
+html.dark[data-theme][data-theme-preset][data-theme-type] {
+  --background: #0b1014;
+  --foreground: #dbe7e6;
+  --surface: #111a1f;
+  --surface-secondary: #0e161a;
+  --surface-tertiary: #17242b;
+  --overlay: #162229;
+  --accent: #35d0ba;
+  --accent-foreground: #04120f;
+  --accent-soft: #123a38;
+  --accent-soft-foreground: #8ff0e2;
+  --default: #17242b;
+  --default-foreground: #dbe7e6;
+  --muted: #94aaa8;
+  --border: #263a40;
+  --separator: #1d2e34;
+  --field-background: #0c1418;
+  --field-border: #2c444b;
+  --field-foreground: #e6f2f0;
+  --field-placeholder: #78908f;
+  --segment: #111a1f;
+  --segment-foreground: #dbe7e6;
+  --focus: #ffb454;
+  --link: #6fd6ff;
+  --chart-stat: #7aa7ff;
+  --sleep: #7aa7ff;
+  --success: #6ee7a8;
+  --success-soft: #12382b;
+  --success-soft-foreground: #9df3c4;
+  --warning: #ffc76b;
+  --warning-soft: #3d2f17;
+  --warning-soft-foreground: #ffdc9a;
+  --danger: #ff7d7d;
+  --danger-soft: #422126;
+  --danger-soft-foreground: #ffb0b0;
+  --radius: 4px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --field-radius: 4px;
+}
+
+/* ---------------------------------------------------------------- */
+/* 2. Flight Deck Light — daylight cockpit                           */
+/* ---------------------------------------------------------------- */
+
+html.light[data-theme][data-theme-preset][data-theme-type] {
+  --background: #eef3f2;
+  --foreground: #102022;
+  --surface: #f8fbfa;
+  --surface-secondary: #e1eae8;
+  --surface-tertiary: #d5e1de;
+  --overlay: #ffffff;
+  --accent: #0b6f63;
+  --accent-foreground: #ffffff;
+  --accent-soft: #cdece6;
+  --accent-soft-foreground: #085048;
+  --default: #dfe9e7;
+  --default-foreground: #102022;
+  --muted: #4a6262;
+  --border: #b6c9c6;
+  --separator: #cfddda;
+  --field-background: #ffffff;
+  --field-border: #a9bfbc;
+  --field-foreground: #102022;
+  --field-placeholder: #6b8381;
+  --segment: #e1eae8;
+  --segment-foreground: #102022;
+  --focus: #b45309;
+  --link: #0b6a8f;
+  --chart-stat: #3157a8;
+  --sleep: #3157a8;
+  --success: #1f7a4c;
+  --success-soft: #d3ecdf;
+  --success-soft-foreground: #175b38;
+  --warning: #8a5a00;
+  --warning-soft: #f5e5bd;
+  --warning-soft-foreground: #684400;
+  --danger: #b52f3c;
+  --danger-soft: #f7d8db;
+  --danger-soft-foreground: #871f2b;
+  --radius: 4px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --field-radius: 4px;
+}
+
+/* ---------------------------------------------------------------- */
+/* 3. Airspace — gridded background with a signal glow               */
+/* ---------------------------------------------------------------- */
+
+main {
+  background-image:
+    radial-gradient(ellipse at 12% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 34rem),
+    radial-gradient(ellipse at 92% 82%, color-mix(in srgb, var(--link) 7%, transparent), transparent 30rem),
+    linear-gradient(color-mix(in srgb, var(--border) 20%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--border) 20%, transparent) 1px, transparent 1px) !important;
+  background-size: auto, auto, 40px 40px, 40px 40px;
+  background-attachment: fixed;
+}
+
+/* ---------------------------------------------------------------- */
+/* 4. Shell — instrument rail and translucent command header         */
+/* ---------------------------------------------------------------- */
+
+[data-testid="app-shell-sidebar"] > aside {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--surface-secondary) 92%, var(--accent)) 0%, var(--background) 100%) !important;
+  border-right: 1px solid var(--border) !important;
+  box-shadow: inset -1px 0 0 color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+[data-testid="app-shell-sidebar"] nav a {
+  border-left: 2px solid transparent;
+  border-radius: 2px !important;
+  letter-spacing: 0.015em;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+[data-testid="app-shell-sidebar"] nav a:hover {
+  border-left-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: color-mix(in srgb, var(--accent) 9%, transparent) !important;
+}
+
+[data-testid="app-shell-sidebar"] nav a[aria-current="page"] {
+  border-left-color: var(--accent);
+  background: var(--accent-soft) !important;
+  color: var(--accent-soft-foreground) !important;
+}
+
+/* Only the top bar: pages and tabs use <header> for their own headings. */
+[data-testid="app-shell-sidebar"] + div > div:first-child > header {
+  background: color-mix(in srgb, var(--surface) 82%, transparent) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+  backdrop-filter: blur(14px) saturate(125%);
+  border-bottom: 1px solid var(--border) !important;
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+/* ---------------------------------------------------------------- */
+/* 5. Cards — angular instrument panels with a signal rail           */
+/* ---------------------------------------------------------------- */
+
+main .card {
+  position: relative;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--surface) 90%, var(--accent)) 0%, var(--surface) 96px) !important;
+  border: 1px solid var(--border) !important;
+  border-top: 2px solid color-mix(in srgb, var(--accent) 72%, var(--border)) !important;
+  border-radius: 4px !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 5%, transparent),
+    0 2px 10px color-mix(in srgb, var(--foreground) 8%, transparent) !important;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+main .card:hover {
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--border)) !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 6%, transparent),
+    0 6px 20px color-mix(in srgb, var(--foreground) 11%, transparent) !important;
+}
+
+main .card h2,
+main .card h3 {
+  letter-spacing: 0.01em;
+}
+
+main .card[data-danger-zone] {
+  border-top-color: var(--danger) !important;
+}
+
+/* ---------------------------------------------------------------- */
+/* 6. Buttons — uppercase command keys with a pressed-in feel        */
+/* ---------------------------------------------------------------- */
+
+.button {
+  border-radius: 4px !important;
+  font-weight: 600;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  transition:
+    transform 110ms ease,
+    background-color 140ms ease,
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.button--primary {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--accent) 86%, white) 0%, var(--accent) 100%) !important;
+  border: 1px solid color-mix(in srgb, var(--accent) 70%, black) !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 28%, transparent),
+    0 1px 3px color-mix(in srgb, var(--foreground) 18%, transparent);
+}
+
+.button:not(.button--primary) {
+  box-shadow: inset 0 1px 0 color-mix(in srgb, white 8%, transparent);
+}
+
+.button:hover {
+  filter: brightness(1.06);
+}
+
+.button:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 4px color-mix(in srgb, var(--foreground) 22%, transparent);
+}
+
+.button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[role="button"]:focus-visible,
+[role="tab"]:focus-visible,
+[role="switch"]:focus-visible,
+[role="checkbox"]:focus-visible {
+  outline: 2px solid var(--focus) !important;
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- */
+/* 7. Fields — inset readouts with monospace values                  */
+/* ---------------------------------------------------------------- */
+
+.input,
+.select__trigger,
+textarea,
+select {
+  background: var(--field-background) !important;
+  border: 1px solid var(--field-border) !important;
+  border-radius: 4px !important;
+  color: var(--field-foreground) !important;
+  box-shadow: inset 0 1px 3px color-mix(in srgb, var(--foreground) 9%, transparent);
+  font-family: "JetBrains Mono", "Cascadia Code", ui-monospace, monospace;
+}
+
+.input:focus,
+.select__trigger:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--focus) !important;
+  box-shadow:
+    inset 0 1px 3px color-mix(in srgb, var(--foreground) 8%, transparent),
+    0 0 0 3px color-mix(in srgb, var(--focus) 22%, transparent);
+}
+
+/* ---------------------------------------------------------------- */
+/* 8. Chips, tabs, tables — compact instrument readouts              */
+/* ---------------------------------------------------------------- */
+
+.chip {
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--border)) !important;
+  border-radius: 3px !important;
+  font-size: 0.72rem !important;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.tabs__list {
+  background: var(--surface-secondary) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 4px !important;
+  padding: 3px !important;
+}
+
+.tabs__tab {
+  border-radius: 2px !important;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tabs__indicator {
+  background: var(--accent-soft) !important;
+  border-radius: 2px !important;
+}
+
+.table-root--primary {
+  border: 1px solid var(--border) !important;
+  border-radius: 4px !important;
+}
+
+.table-root--primary th {
+  background: var(--surface-secondary) !important;
+  color: var(--muted) !important;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.table__row {
+  transition: background-color 120ms ease;
+}
+
+.table__row:hover {
+  background: color-mix(in srgb, var(--accent) 8%, transparent) !important;
+}
+
+/* ---------------------------------------------------------------- */
+/* 9. Dialogs and popovers — raised console windows                  */
+/* ---------------------------------------------------------------- */
+
+.modal__dialog,
+.alert-dialog__dialog {
+  background: var(--overlay) !important;
+  border: 1px solid var(--border) !important;
+  border-top: 3px solid var(--accent) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 24px 60px color-mix(in srgb, var(--foreground) 24%, transparent) !important;
+}
+
+.dropdown__popover {
+  background: var(--overlay) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 4px !important;
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--foreground) 18%, transparent) !important;
+}
+
+.menu-item,
+.list-box-item {
+  border-radius: 2px !important;
+}
+
+/* ---------------------------------------------------------------- */
+/* 10. Scrollbars and reduced motion                                 */
+/* ---------------------------------------------------------------- */
+
+* {
+  scrollbar-color: color-mix(in srgb, var(--border) 80%, var(--foreground)) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main .card,
+  .button,
+  .table__row,
+  [data-testid="app-shell-sidebar"] nav a {
+    transition: none !important;
+  }
+  .button:active {
+    transform: none;
+  }
+}
