@@ -1,6 +1,6 @@
 # Gameplane official themes
 
-The official themes of the [Gameplane](https://github.com/GameplanePanel/Gameplane) theme marketplace. Every Gameplane install lists them in the **Theme catalog** (Settings → Theme), from the built-in `official` source (`ghcr.io/gameplanepanel/gameplane-themes`).
+The official themes of the [Gameplane](https://github.com/GameplanePanel/Gameplane) theme marketplace. Every Gameplane install lists the ones named in its chart (see [Release](#release)) in the **Theme catalog** (Settings → Theme), from the built-in `official` source (`ghcr.io/gameplanepanel/gameplane-themes`).
 
 A theme is one folder:
 
