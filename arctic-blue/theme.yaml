@@ -1,7 +1,7 @@
 # Theme package. Run `gp-module theme validate <dir>` after editing.
 apiVersion: gameplane.local/theme/v1
 name: arctic-blue
-version: 1.0.1
+version: 1.0.2
 displayName: Arctic Blue
 author: Gameplane
 description: "Cool slate surfaces and glacial blue."
@@ -9,6 +9,7 @@ tags: [palette, light, dark]
 license: AGPL-3.0-only
 homepage: https://github.com/GameplanePanel/themes
 changelog: |
+  1.0.2: the preview pictures show new sample node names; the theme itself is unchanged.
   1.0.1: the theme's corner shape now applies in light mode too, not only in dark mode.
 tokens:
   light:

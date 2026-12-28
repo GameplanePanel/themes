@@ -1,7 +1,7 @@
 # Theme package. Run `gp-module theme validate <dir>` after editing.
 apiVersion: gameplane.local/theme/v1
 name: dracula
-version: 1.0.1
+version: 1.0.2
 displayName: Dracula
 author: Gameplane
 description: "Dracula in dark mode and a lightened paper variant in light mode."
@@ -9,6 +9,7 @@ tags: [palette, light, dark]
 license: AGPL-3.0-only
 homepage: https://github.com/GameplanePanel/themes
 changelog: |
+  1.0.2: the preview pictures show new sample node names; the theme itself is unchanged.
   1.0.1: dark mode shows the dark palette; it showed the light one before.
 tokens:
   light:

@@ -1,7 +1,7 @@
 # Theme package. Run `gp-module theme validate <dir>` after editing.
 apiVersion: gameplane.local/theme/v1
 name: top-nav-blue
-version: 1.0.1
+version: 1.0.2
 displayName: Top Nav Blue
 author: Gameplane
 description: "Moves the desktop sidebar into a horizontal bar above the header, with a blue accent."
@@ -9,6 +9,7 @@ tags: [layout, light, dark]
 license: AGPL-3.0-only
 homepage: https://github.com/GameplanePanel/themes
 changelog: |
+  1.0.2: the preview pictures show new sample node names; the theme itself is unchanged.
   1.0.1: the layout now applies in every language, not only English
 tokens:
   light:
