@@ -1,13 +1,15 @@
 # Theme package. Run `gp-module theme validate <dir>` after editing.
 apiVersion: gameplane.local/theme/v1
 name: monokai
-version: 1.0.0
+version: 1.0.1
 displayName: Monokai
 author: Gameplane
 description: "Monokai in dark mode and a warm paper light variant with the same neon accents."
 tags: [palette, light, dark]
 license: AGPL-3.0-only
 homepage: https://github.com/GameplanePanel/themes
+changelog: |
+  1.0.1: the preview pictures show new sample node names; the theme itself is unchanged.
 tokens:
   light:
     background: "#f7f3ea"

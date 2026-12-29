@@ -1,13 +1,15 @@
 # Theme package. Run `gp-module theme validate <dir>` after editing.
 apiVersion: gameplane.local/theme/v1
 name: soft-3d-controls
-version: 1.0.0
+version: 1.0.1
 displayName: Soft 3D Controls
 author: Gameplane
 description: "Raised cards, inset fields, and tactile button presses."
 tags: [treatment, light, dark]
 license: AGPL-3.0-only
 homepage: https://github.com/GameplanePanel/themes
+changelog: |
+  1.0.1: the preview pictures show new sample node names; the theme itself is unchanged.
 tokens:
   light:
     background: "#ffffff"
